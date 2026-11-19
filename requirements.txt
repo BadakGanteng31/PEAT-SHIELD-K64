@@ -1,0 +1,13 @@
+# Versi belum dikunci. Setelah `pip install -r requirements.txt` berhasil di .venv,
+# kunci versinya dengan: pip freeze > requirements.txt  (lalu periksa isinya).
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+matplotlib
+geopandas
+requests
+pytest
+jupyter
+ipykernel

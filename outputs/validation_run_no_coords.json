@@ -1,0 +1,184 @@
+{
+  "phase": "validation",
+  "seed": 42,
+  "feature_set": "no_coords",
+  "features": [
+    "tmax_c",
+    "rain_mm",
+    "humidity_pct",
+    "wind_kmh",
+    "soil_moisture_0_7",
+    "soil_moisture_7_28",
+    "rain_7d",
+    "rain_14d",
+    "soil_moisture_7d",
+    "cdd",
+    "hotspot_days_prev7",
+    "season_sin",
+    "season_cos"
+  ],
+  "data": {
+    "train": {
+      "n_rows": 194754,
+      "n_positive": 24222,
+      "positive_rate": 0.12437228503650759,
+      "date_min": "2019-01-01",
+      "date_max": "2023-12-24"
+    },
+    "val": {
+      "n_rows": 34293,
+      "n_positive": 3368,
+      "positive_rate": 0.09821246318490653,
+      "date_min": "2024-01-01",
+      "date_max": "2024-12-24"
+    }
+  },
+  "candidates": {
+    "dummy": {
+      "params": {
+        "strategy": "prior",
+        "random_state": 42
+      },
+      "ap_train": 0.12437228503650759,
+      "metrics": {
+        "average_precision": 0.09821246318490653,
+        "recall": 1.0,
+        "precision": 0.09821246318490653,
+        "f2": 0.3525594054223804,
+        "tn": 0,
+        "fp": 30925,
+        "fn": 0,
+        "tp": 3368,
+        "brier": 0.08925111153936743,
+        "threshold": 0.12437228503650759,
+        "n": 34293,
+        "n_positive": 3368
+      },
+      "ap_val_minus_dummy": 0.0
+    },
+    "rf_d6": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample",
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "ap_train": 0.4625613723045514,
+      "metrics": {
+        "average_precision": 0.3092186491160595,
+        "recall": 0.5828384798099763,
+        "precision": 0.22623026391610004,
+        "f2": 0.44313513025418755,
+        "tn": 24211,
+        "fp": 6714,
+        "fn": 1405,
+        "tp": 1963,
+        "brier": 0.16201692314175628,
+        "threshold": 0.4454926510153049,
+        "n": 34293,
+        "n_positive": 3368
+      },
+      "ap_val_minus_dummy": 0.21100618593115297
+    },
+    "rf_d12": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample",
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "ap_train": 0.6257434804882256,
+      "metrics": {
+        "average_precision": 0.2876913203481608,
+        "recall": 0.6716152019002375,
+        "precision": 0.18515183760333961,
+        "f2": 0.44026626182412704,
+        "tn": 20970,
+        "fp": 9955,
+        "fn": 1106,
+        "tp": 2262,
+        "brier": 0.1331479779867641,
+        "threshold": 0.3320015114084521,
+        "n": 34293,
+        "n_positive": 3368
+      },
+      "ap_val_minus_dummy": 0.18947885716325427
+    },
+    "xgb_d3": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "scale_pos_weight": 7.040376517215754,
+        "eval_metric": "aucpr",
+        "tree_method": "hist",
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "ap_train": 0.48784199423107777,
+      "metrics": {
+        "average_precision": 0.31872100581951224,
+        "recall": 0.5795724465558195,
+        "precision": 0.22881256593599814,
+        "f2": 0.4435758760169068,
+        "tn": 24346,
+        "fp": 6579,
+        "fn": 1416,
+        "tp": 1952,
+        "brier": 0.1561131762676426,
+        "threshold": 0.4477270245552063,
+        "n": 34293,
+        "n_positive": 3368
+      },
+      "ap_val_minus_dummy": 0.2205085426346057
+    },
+    "xgb_d5": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "scale_pos_weight": 7.040376517215754,
+        "eval_metric": "aucpr",
+        "tree_method": "hist",
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "ap_train": 0.5321069415868207,
+      "metrics": {
+        "average_precision": 0.2987489389609318,
+        "recall": 0.6131235154394299,
+        "precision": 0.20588235294117646,
+        "f2": 0.43932431282444045,
+        "tn": 22960,
+        "fp": 7965,
+        "fn": 1303,
+        "tp": 2065,
+        "brier": 0.1514779891741823,
+        "threshold": 0.41060003638267517,
+        "n": 34293,
+        "n_positive": 3368
+      },
+      "ap_val_minus_dummy": 0.20053647577602526
+    }
+  },
+  "selected_model": "xgb_d3",
+  "threshold": 0.4477270245552063,
+  "selected_ap_val_minus_dummy": 0.2205085426346057,
+  "score_note": "risk_score = predict_proba[:, 1]; skor risiko belum terkalibrasi, bukan probabilitas.",
+  "versions": {
+    "python": "3.14.7",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "runtime_seconds": 16.32
+}

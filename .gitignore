@@ -4,3 +4,8 @@ __pycache__/
 .ipynb_checkpoints/
 
 .pytest_cache/
+models/
+outputs/kasus_fp_fn.csv
+outputs/dryrun_*
+outputs/risk_scores.csv
+notebooks/hasil/

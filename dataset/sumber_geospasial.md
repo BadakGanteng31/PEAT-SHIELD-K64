@@ -50,7 +50,21 @@ peatlands reveals South America as the largest contributor*, Global Change Biolo
 
 Cek awal: di dalam batas Riau (ADM1) terdapat ±45.900 km² piksel gambut (±51% wilayah).
 
-## 3. Keterbatasan
+## 3. Batas kabupaten versi ringan (`batas_kabupaten_riau.geojson`)
+
+Dibuat 23 November 2026 oleh Deftrian (D10, atas persetujuan Yosafat) dengan `src/batas_ringan.py` dari berkas ADM2
+yang sama dengan bagian 1 (SHA-256 tercatat di atas dan dicocokkan sebelum dipakai).
+
+| Hal | Isi |
+|---|---|
+| Turunan dari | geoBoundaries gbOpen IDN ADM2 *simplified*, bagian 1 di atas |
+| Isi | 12 kabupaten/kota Riau (nama pada kolom `kabupaten`, dipertahankan) |
+| Perubahan | Hanya 12 kabupaten Riau; geometri disederhanakan dengan `simplify(0,003°, preserve_topology=True)` (±330 m, jauh di bawah ukuran sel 0,25°); koordinat dibulatkan ke 5 desimal |
+| Ukuran | 54.667 byte (± 53 KB), jauh di bawah batas 2 MB; 2.174 titik dari 4.798 titik semula |
+| Tujuan | Garis batas pada peta prioritas dan overlay SDG di `notebooks/hasil_akhir.ipynb`, supaya notebook hanya membaca folder `dataset/` |
+| Lisensi | Sumber CC BY 3.0 IGO; berkas turunan ini tetap mencantumkan atribusi geoBoundaries (lihat `LISENSI.md`) dan perubahannya |
+
+## 4. Keterbatasan
 
 1. Peta gambut statis (kondisi sekitar 2015–2017) dan diasumsikan tetap selama 2019–2025. Gambut yang
    terdegradasi atau terbakar tetap tercatat sebagai gambut.
@@ -59,3 +73,5 @@ Cek awal: di dalam batas Riau (ADM1) terdapat ±45.900 km² piksel gambut (±51%
 3. Peta gambut resmi Indonesia (BBSDLP/KLHK) tidak dipakai karena tim tidak menemukan versi yang bisa
    diunduh bebas dengan lisensi yang jelas.
 4. Batas ADM2 versi *simplified*; cukup untuk sel 0,25°, tidak untuk analisis tingkat desa.
+5. `batas_kabupaten_riau.geojson` disederhanakan lagi dari batas itu (bagian 3): hanya untuk gambar, bukan untuk
+   menghitung luas atau porsi irisan sel (itu memakai ADM2 asli di `src/build_grid.py`).

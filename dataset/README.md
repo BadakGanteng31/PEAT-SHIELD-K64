@@ -15,14 +15,20 @@ kebakaran yang pasti; nilai 0 berarti "tidak terdeteksi", bukan "tidak ada api".
 | `viirs_outage_days.csv` | Tanggal WIB ketika lintasan satelit S-NPP tidak terekam | 62 | `src/build_dataset.py` (Y3) |
 | `firms_grid_daily.csv` | Hotspot harian ke-272 sel kotak Riau, sebelum penyaringan gambut | 695.504 | `src/fetch_firms.py` (N3) |
 | `weather_grid_daily.csv` | Cuaca harian ke-272 sel kotak Riau, sebelum penyaringan gambut dan sebelum 0 → NaN | 695.504 | `src/fetch_weather.py` (N2) |
-| `model_table.csv` | Panel + fitur masa lalu + label `target_7d` | menyusul | `src/features.py` (D1) |
-| `risk_scores.csv` | Skor risiko validasi 2024 dan test 2025 untuk peta | menyusul | Deftrian (D7) |
+| `model_table.csv` | Panel + fitur masa lalu + label `target_7d` | **tidak disertakan** | `src/features.py` (D1) |
+| `risk_scores.csv` | Skor risiko (bukan probabilitas) tiap sel tiap hari, 2024-01-01 s.d. 2025-12-31 (109 sel × 731 tanggal; val 2024 + test 2025), dengan peringkat harian dan kategori | 79.679 | `src/risk_scores.py` (D7) |
+| `batas_kabupaten_riau.geojson` | Batas 12 kabupaten/kota Riau versi ringan (disederhanakan, 0,05 MB) untuk garis batas di peta notebook | 12 fitur | `src/batas_ringan.py` (D10) |
 | `MANIFEST.csv` | Ukuran, jumlah baris, dan SHA-256 tiap file di atas | – | `src/pack_dataset.py` |
 | `kamus_kolom.md` | Arti, satuan, dan sumber setiap kolom | – | – |
 | `LISENSI.md` | Lisensi dataset ini, lisensi sumber, dan sitasi | – | – |
 | `sumber_geospasial.md` | Rincian sumber batas wilayah dan peta gambut | – | – |
 
 Isi `MANIFEST.csv` adalah acuan terakhir untuk ukuran dan checksum.
+
+**`model_table.csv` sengaja tidak disertakan** di paket juri: `notebooks/hasil_akhir.ipynb` membangunnya sendiri dari
+`panel.csv` (fungsi fitur dan label ada di notebook), jadi file 51 MB itu tidak perlu dibagikan. Bagian peta prioritas (8b)
+dan paparan SDG (9) di notebook hanya membaca empat file di folder ini: `panel.csv`, `grid_cells_attr.csv`,
+`risk_scores.csv`, dan `batas_kabupaten_riau.geojson`.
 
 ## Cakupan
 
@@ -58,7 +64,8 @@ python -m src.pack_dataset --with-interim   # Y4: salin file final ke dataset/ +
 2. **Hari tanpa hotspot tetap ada** sebagai `hotspot_count = 0`.
 3. **Split waktu:** train 2019–2023, validasi 2024, test 2025, dengan embargo 7 hari di tiap batas.
    Model dan threshold dipilih dari validasi saja; test 2025 dibuka sekali.
-4. **`risk_score` adalah skor risiko untuk mengurutkan sel, bukan probabilitas**, karena belum dikalibrasi.
+4. **`risk_score` adalah skor risiko untuk mengurutkan sel, bukan probabilitas**, karena belum dikalibrasi. Peta memakai
+   `peringkat` dan `kategori` harian, bukan ambang skor, karena ambang bergeser antar tahun.
 5. Dataset ini tidak memuat dan tidak mendukung klaim luas terbakar, emisi, kerugian rupiah, atau korban.
 
 ## Cara membaca

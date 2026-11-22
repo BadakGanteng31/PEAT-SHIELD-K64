@@ -79,12 +79,35 @@ Jendela yang belum lengkap atau memuat NaN menghasilkan NaN.
 
 ## `risk_scores.csv` (dibuat Deftrian, D7)
 
-Mengikuti kontrak `CLAUDE.md` (disepakati tim 22 November 2026). Kolom `peringkat` dan `kategori` boleh
-ditambahkan; `src/peta.py` juga tetap menerima nama lama `skor_risiko`.
+Mengikuti kontrak `CLAUDE.md` (disepakati tim 22 November 2026). Satu baris per sel per hari untuk **semua** tanggal
+2024-01-01 s.d. 2025-12-31 (109 sel × 731 tanggal = 79.679 baris), termasuk baris yang `target_7d`-nya kosong
+(7 hari terakhir tiap tahun, embargo, dan tanggal berlabel tidak lengkap), supaya tiap tanggal memuat seluruh sel.
+Pasangan `(grid_id, date)` unik. `src/peta.py` juga tetap menerima nama lama `skor_risiko`.
 
-| Kolom | Arti |
-|---|---|
-| `grid_id`, `date`, `lat_center`, `lon_center` | Sama seperti di `panel.csv` |
-| `risk_score` | Skor risiko untuk mengurutkan sel; bukan probabilitas |
-| `split` | `val` (2024) atau `test` (2025) |
-| `target_7d` | Opsional, untuk evaluasi |
+**`risk_score` adalah skor risiko untuk mengurutkan sel, bukan probabilitas**: nilainya `predict_proba[:, 1]` dari
+model terpilih dan belum dikalibrasi. Jangan dibaca sebagai "peluang X persen". Hotspot bukan kebakaran pasti.
+
+| Kolom | Tipe | Arti | NaN berarti |
+|---|---|---|---|
+| `grid_id`, `date`, `lat_center`, `lon_center` | – | Sama seperti di `panel.csv` | tidak pernah NaN |
+| `risk_score` | desimal 0–1 | Skor risiko untuk hotspot VIIRS pada t+1…t+7; bukan probabilitas | tidak pernah NaN di file ini |
+| `split` | teks | `val` untuk tahun 2024, `test` untuk 2025 (menurut tahun kalender; baris embargo 25–31 Desember 2024 ikut `val` tetapi tidak dipakai di metrik) | tidak pernah NaN |
+| `target_7d` | 0/1 | Label evaluasi: 1 bila ada hotspot pada t+1…t+7 di sel itu, 0 bila ketujuh hari diketahui dan tanpa hotspot | label tidak diketahui (jendela belum lengkap atau hari tanpa rekaman satelit); **bukan 0** |
+| `peringkat` | bilangan bulat 1–109 | Peringkat sel pada tanggal itu: 1 = skor tertinggi; seri diselesaikan dengan `grid_id` menaik | tidak pernah NaN |
+| `kategori` | teks | `tinggi` bila `peringkat` ≤ 10, `sedang` bila 11–30, `rendah` selebihnya | tidak pernah NaN |
+
+Kategori mengikuti peringkat harian, bukan ambang skor: threshold yang dipilih di validasi bergeser antar tahun
+(porsi baris berlabel yang melewatinya 28,3% pada val dan 38,1% pada test), sedangkan peringkat selalu menandai
+tepat 10 sel `tinggi` dan 20 sel `sedang` per tanggal.
+
+## `batas_kabupaten_riau.geojson` (dibuat `src/batas_ringan.py`, D10)
+
+GeoJSON (EPSG:4326) berisi 12 fitur, satu per kabupaten/kota Riau. Hanya untuk menggambar garis batas di peta; tidak
+untuk menghitung luas.
+
+| Properti | Tipe | Arti |
+|---|---|---|
+| `kabupaten` | teks | Nama kabupaten/kota (kolom `shapeName` geoBoundaries ADM2), sama dengan kolom `kabupaten` di `panel.csv` |
+
+Geometri `Polygon`/`MultiPolygon`, disederhanakan dengan `simplify(0,003°, preserve_topology=True)`, koordinat 5 desimal.
+Sumber dan lisensi: `sumber_geospasial.md` bagian 3 dan `LISENSI.md`.

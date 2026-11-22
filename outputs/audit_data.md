@@ -1,6 +1,6 @@
 # Audit Data Mentah & Panel Interim — PEAT-SHIELD (N4)
 
-- **Tanggal audit:** 2026-11-22 08:32 WIB
+- **Tanggal audit:** 2026-11-22 08:38 WIB
 - **Periode kontrak:** `2019-01-01` s.d. `2025-12-31` (2,557 hari, zona `Asia/Jakarta` / WIB)
 - **Cakupan spasial:** Kotak (*bbox*) Riau `100.0°E–104.0°E`, `-1.25°N–3.0°N` (`17 × 16 = 272` sel grid $0,25^°$)
 
@@ -59,6 +59,6 @@
 Tidak ada sel dengan nilai NaN (seluruh 272 sel terisi 100%).
 
 ## 3. Keputusan Kolom & Keterbatasan yang Diketahui
-1. **Seluruh 6 variabel cuaca dipertahankan (`Dipakai`):** Variabel atmosfer (`tmax_c`, `rain_mm`, `humidity_pct`, `wind_kmh`) terisi lengkap, sedangkan nilai `NaN` pada kelembapan tanah (`soil_moisture_0_7`, `soil_moisture_7_28`) hanya muncul pada sel kotak *bbox* yang titik tengahnya jatuh di perairan Selat Malaka/laut dan akan otomatis tersaring saat Yosafat memotong grid ke batas daratan gambut Riau (`Y2`).
+1. **Seluruh 6 variabel cuaca dipertahankan (`Dipakai`):** Variabel atmosfer (`tmax_c`, `rain_mm`, `humidity_pct`, `wind_kmh`) terisi lengkap, sedangkan pada sel kotak *bbox* yang titik tengahnya jatuh di perairan Selat Malaka/laut, keluaran reanalisis Open-Meteo untuk kelembapan tanah (`soil_moisture_0_7`, `soil_moisture_7_28`) bernilai **`0` (bukan `NaN`)** dan dikonversi menjadi `NaN` pada tahap penyusunan panel (`Y3`) agar tidak disalahartikan sebagai tanah kering ekstrem.
 2. **Aturan `NaN` bukan `0`:** Nilai kosong cuaca dibiarkan sebagai `NaN` (tidak pernah di-`fillna(0)` agar hujan kosong tidak disalahartikan sebagai hari kering); imputasi median dilakukan di dalam pipeline pelatihan (`D4`).
-3. **Keterbatasan data:** (a) Data Open-Meteo merupakan keluaran reanalisis grid $0,25^°$, bukan pengukuran stasiun cuaca maupun tinggi muka air tanah (*groundwater level*) insitu di lahan gambut; (b) deteksi titik panas satelit VIIRS S-NPP dipengaruhi tutupan awan tebal dan asap pekat; (c) resolusi derajat ($0,25^°$) memiliki luas sel yang sedikit bervariasi terhadap lintang.
+3. **Keterbatasan data:** (a) Data Open-Meteo merupakan keluaran reanalisis grid $0,25^°$, bukan pengukuran stasiun cuaca maupun tinggi muka air tanah (*groundwater level*) insitu di lahan gambut; (b) deteksi titik panas satelit VIIRS S-NPP dipengaruhi tutupan awan tebal dan asap pekat, serta NASA telah menghentikan layanan data FIRMS dari satelit S-NPP sejak 2 November 2026 (arsip 2019–2025 tetap utuh, namun pemakaian operasional ke depan memerlukan sensor aktif seperti NOAA-20/NOAA-21); (c) resolusi derajat ($0,25^°$) memiliki luas sel yang sedikit bervariasi terhadap lintang.

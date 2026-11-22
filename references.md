@@ -5,6 +5,7 @@
 ### A. Data Titik Panas (Hotspot) — NASA FIRMS VIIRS S-NPP
 - **Nama dataset:** Fire Information for Resource Management System (FIRMS) — VIIRS 375 m Suomi NPP (`SV-C2`, Standard Science Quality Archive).
 - **Penyedia:** NASA Earth Science Data and Information System (ESDIS) / LANCE FIRMS.
+- **Catatan keterbatasan operasional:** NASA menghentikan distribusi data FIRMS dari satelit VIIRS S-NPP sejak 2 November 2026; arsip historis 2019–2025 tetap valid dan lengkap untuk pelatihan/evaluasi, namun pemakaian operasional ke depan perlu beralih ke sensor aktif (VIIRS NOAA-20 / NOAA-21).
 - **URL akses:** https://firms.modaps.eosdis.nasa.gov/download/
 - **Tanggal akses & unduh:** 19 November 2026 (`fire_archive_SV-C2_844688.csv`, rentang `2019-01-01` s.d. `2025-12-31`).
 - **Lisensi & atribusi:** Data publik NASA EOSDIS terbuka untuk penelitian dan non-komersial dengan kewajiban mencantumkan atribusi *NASA FIRMS*.
@@ -22,7 +23,7 @@
 
 ### C. Data Geospasial Batas Wilayah & Lahan Gambut (Tahap Y1–Y2)
 - **Batas administrasi Riau & Kabupaten/Kota:** Badan Informasi Geospasial (BIG) / GADM v4.1 (lisensi terbuka untuk riset akademik).
-- **Sebaran lahan gambut Indonesia:** Kementerian Lingkungan Hidup dan Kehutanan (KLHK) / Global Forest Watch Indonesia Peatlands (CC BY 4.0).
+- **Sebaran lahan gambut Indonesia:** Global Forest Watch (GFW) — Indonesia Peat Lands (CC BY 4.0).
 
 ---
 

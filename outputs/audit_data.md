@@ -1,6 +1,6 @@
 # Audit Data Mentah & Panel Interim — PEAT-SHIELD (N4)
 
-- **Tanggal audit:** 2026-11-22 08:28 WIB
+- **Tanggal audit:** 2026-11-22 08:32 WIB
 - **Periode kontrak:** `2019-01-01` s.d. `2025-12-31` (2,557 hari, zona `Asia/Jakarta` / WIB)
 - **Cakupan spasial:** Kotak (*bbox*) Riau `100.0°E–104.0°E`, `-1.25°N–3.0°N` (`17 × 16 = 272` sel grid $0,25^°$)
 

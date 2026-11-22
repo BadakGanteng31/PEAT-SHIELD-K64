@@ -1,0 +1,5 @@
+# File data di folder ini disalin oleh src/pack_dataset.py dan dibagikan lewat Drive, bukan git.
+*.csv
+*.geojson
+*.tif
+*.parquet

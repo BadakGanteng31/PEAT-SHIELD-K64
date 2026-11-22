@@ -45,7 +45,7 @@ Hotspot VIIRS terfilter confidence n/h, diagregasi harian per grid.
 - Wajib: `grid_id`, `date`, `hotspot_count` (bilangan bulat ≥ 0).
 
 ### 2. `weather_grid_daily.csv` (Nizham → Yosafat) — `data/interim/`
-Cuaca ERA5-Land (Open-Meteo) di pusat grid, harian.
+Cuaca Open-Meteo, model bawaan (reanalisis ERA5/ERA5-Land), di pusat grid, harian.
 - Wajib: `grid_id`, `date`, `lat_center`, `lon_center`, `tmax_c`, `rain_mm`, `humidity_pct`,
   `wind_kmh`, `soil_moisture_0_7`, `soil_moisture_7_28`.
 
@@ -72,6 +72,17 @@ Skor risiko untuk peta. Hanya baris validasi 2024 sampai test dibuka (lihat atur
 - Wajib: `grid_id`, `date`, `lat_center`, `lon_center`, `risk_score`, `split` (`val`/`test`).
 - Opsional: `target_7d` (untuk evaluasi).
 - `risk_score` adalah skor risiko, bukan probabilitas.
+- Opsional tambahan: `peringkat` (1 = paling prioritas per tanggal) dan `kategori`.
+
+## Keputusan tim 22 November 2026
+Disetujui Nizham, Yosafat, dan Deftrian.
+1. **0 palsu menjadi NaN di `panel.csv`:** kelembapan tanah tepat 0 (titik pusat sel di laut) dan
+   `hotspot_count` pada 37 tanggal WIB ketika arsip FIRMS kosong total (satelit tidak merekam).
+   Rincian di `outputs/laporan_nan_panel.md`; bisa dimatikan di `src/build_dataset.py` untuk uji sensitivitas.
+2. **Kolom `risk_scores.csv`** mengikuti kontrak nomor 6 di atas (`risk_score`, bukan `skor_risiko`).
+3. **Lisensi dataset turunan:** CC BY 4.0, dengan atribusi sumber di `dataset/LISENSI.md`.
+4. **S2 Go/No-Go: Go.** Cakupan penuh 109 sel gambut Riau (porsi gambut di dalam Riau ≥ 5%), bukan
+   wilayah pilot.
 
 ## Kebiasaan kerja
 - Jalankan test (`pytest`) sebelum commit; commit kecil dengan pesan jelas (bahasa Indonesia).

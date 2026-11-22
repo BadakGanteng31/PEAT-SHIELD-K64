@@ -1,0 +1,447 @@
+{
+  "phase": "test_2025",
+  "dry_run": false,
+  "evaluated_on": "test 2025",
+  "created_at": "2026-11-23T01:35:37+07:00",
+  "opened_at": "2026-11-23T01:35:25+07:00",
+  "selected_model": "xgb_d5",
+  "features": [
+    "tmax_c",
+    "rain_mm",
+    "humidity_pct",
+    "wind_kmh",
+    "soil_moisture_0_7",
+    "soil_moisture_7_28",
+    "rain_7d",
+    "rain_14d",
+    "soil_moisture_7d",
+    "cdd",
+    "hotspot_days_prev7",
+    "season_sin",
+    "season_cos",
+    "lat_center",
+    "lon_center"
+  ],
+  "threshold": {
+    "value": 0.4221174418926239,
+    "source": "outputs/validation_run.json; dipilih di validasi 2024 dengan choose_threshold, dipakai apa adanya (tidak dihitung ulang, tidak disetel dengan data test)"
+  },
+  "baseline_threshold_note": "Threshold baseline dipilih dari skor VALIDASI baseline itu sendiri; parameter baseline dipelajari dari TRAIN saja.",
+  "top_k": 10,
+  "k_values": [
+    5,
+    10,
+    20,
+    30
+  ],
+  "metrics_note": "Metrik utama: ap_tanggal_lengkap (AP pada tanggal dengan seluruh sel berlabel; CI 95% bootstrap antar-tanggal). Pendukung: AP semua baris (ap; optimis karena label negatif dibuang di sekitar hari satelit tidak merekam), precision@k dan recall@k (k utama = 10; kurva k = 5, 10, 20, 30) pada tanggal berlabel lengkap, dan recall/precision/F2 pada threshold dari validasi. Ditetapkan 23 November 2026, sebelum test dibuka.",
+  "top_k_note": "k sel teratas per tanggal; seri di batas dihitung sebagai nilai harapan pemecahan acak; recall@k hanya di tanggal yang punya positif. Nilai utama (precision_at_k, recall_at_k) hanya memakai tanggal dengan seluruh sel berlabel; tanggal yang sebagian selnya NaN (jendela label menyentuh hari FIRMS kosong; sisanya hanya positif) tidak dihitung. Nilai semua tanggal ada di 'by_k' (kunci *_all_dates) dan kolom *_all_dates sebagai pembanding.",
+  "metrik_utama": {
+    "nama": "ap_tanggal_lengkap",
+    "model": "xgb_d5",
+    "nilai": 0.348655802813852,
+    "ci95_low": 0.3063903922150376,
+    "ci95_high": 0.38871677634314655,
+    "bootstrap": {
+      "ap_ci_low": 0.3063903922150376,
+      "ap_ci_high": 0.38871677634314655,
+      "level": 0.95,
+      "n_boot": 1000,
+      "n_boot_valid": 1000,
+      "seed": 42,
+      "n_dates": 351,
+      "method": "persentil; resample antar-TANGGAL (blok tanggal utuh) dengan pengembalian"
+    },
+    "definisi": "AP pada tanggal dengan seluruh 109 sel berlabel.",
+    "pendukung_ap_semua_baris": {
+      "nilai": 0.35859994081222135,
+      "ci95_low": 0.31809816333992036,
+      "ci95_high": 0.40070297828747253,
+      "catatan": "Pendukung; optimis karena label negatif dibuang di sekitar hari satelit tidak merekam (positif tetap dipertahankan)."
+    }
+  },
+  "summary": {
+    "n_rows": 38354,
+    "n_positive": 3454,
+    "positive_rate": 0.09005579600563175,
+    "date_min": "2025-01-01",
+    "date_max": "2025-12-24",
+    "n_dates": 358,
+    "n_cells": 109
+  },
+  "label_coverage": {
+    "n_cells_required": 109,
+    "n_dates": 358,
+    "n_dates_complete": 351,
+    "n_dates_incomplete": 7,
+    "n_rows": 38354,
+    "n_rows_in_incomplete_dates": 95,
+    "pct_rows_in_incomplete_dates": 0.2476925483652292,
+    "n_positive": 3454,
+    "n_positive_in_incomplete_dates": 95,
+    "pct_positive_in_incomplete_dates": 2.7504342790966994,
+    "positive_rate_complete_dates": 0.08779633550275752,
+    "positive_rate_incomplete_dates": 1.0
+  },
+  "metrics": {
+    "xgb_d5": {
+      "average_precision": 0.35859994081222135,
+      "recall": 0.7898089171974523,
+      "precision": 0.18658094521578553,
+      "f2": 0.4796567851742448,
+      "tn": 23007,
+      "fp": 11893,
+      "fn": 726,
+      "tp": 2728,
+      "brier": 0.17147633361659495,
+      "threshold": 0.4221174418926239,
+      "n": 38354,
+      "n_positive": 3454,
+      "average_precision_complete_dates": 0.348655802813852,
+      "by_k": {
+        "5": {
+          "precision": 0.32364672364672364,
+          "recall": 0.18615436326605886,
+          "precision_all_dates": 0.3368715083798883,
+          "recall_all_dates": 0.1920810415921223,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "10": {
+          "precision": 0.27037037037037037,
+          "recall": 0.3247765668339388,
+          "precision_all_dates": 0.2846368715083799,
+          "recall_all_dates": 0.33393447771535356,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "20": {
+          "precision": 0.22521367521367525,
+          "recall": 0.5014723162946173,
+          "precision_all_dates": 0.24036312849162014,
+          "recall_all_dates": 0.5120471459489739,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "30": {
+          "precision": 0.19553656220322885,
+          "recall": 0.6465207676823843,
+          "precision_all_dates": 0.2112662942271881,
+          "recall_all_dates": 0.6540188120042731,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        }
+      },
+      "precision_at_10": 0.27037037037037037,
+      "recall_at_10": 0.3247765668339388,
+      "threshold_source": "beku dari validation_run.json",
+      "ap_ci_low": 0.31809816333992036,
+      "ap_ci_high": 0.40070297828747253,
+      "ap_tanggal_lengkap_ci_low": 0.3063903922150376,
+      "ap_tanggal_lengkap_ci_high": 0.38871677634314655
+    },
+    "dummy": {
+      "average_precision": 0.09005579600563175,
+      "recall": 1.0,
+      "precision": 0.09005579600563175,
+      "f2": 0.33103316082039486,
+      "tn": 0,
+      "fp": 34900,
+      "fn": 0,
+      "tp": 3454,
+      "brier": 0.08312337103083002,
+      "threshold": 0.12437228503650759,
+      "n": 38354,
+      "n_positive": 3454,
+      "average_precision_complete_dates": 0.08779633550275752,
+      "by_k": {
+        "5": {
+          "precision": 0.08779633550275752,
+          "recall": 0.045871559633027525,
+          "precision_all_dates": 0.10563272000410025,
+          "recall_all_dates": 0.054773933793730994,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "10": {
+          "precision": 0.08779633550275752,
+          "recall": 0.09174311926605505,
+          "precision_all_dates": 0.10563272000410025,
+          "recall_all_dates": 0.1058441638837583,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "20": {
+          "precision": 0.08779633550275752,
+          "recall": 0.1834862385321101,
+          "precision_all_dates": 0.10563272000410025,
+          "recall_all_dates": 0.20080622741173199,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "30": {
+          "precision": 0.08779633550275752,
+          "recall": 0.27522935779816515,
+          "precision_all_dates": 0.10563272000410025,
+          "recall_all_dates": 0.29060328051153744,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        }
+      },
+      "precision_at_10": 0.08779633550275752,
+      "recall_at_10": 0.09174311926605505,
+      "threshold_source": "dipilih di validasi (choose_threshold)"
+    },
+    "persistence": {
+      "average_precision": 0.24189130032995157,
+      "recall": 1.0,
+      "precision": 0.09005579600563175,
+      "f2": 0.33103316082039486,
+      "tn": 0,
+      "fp": 34900,
+      "fn": 0,
+      "tp": 3454,
+      "brier": null,
+      "threshold": 0.0,
+      "n": 38354,
+      "n_positive": 3454,
+      "average_precision_complete_dates": 0.23267525146531848,
+      "by_k": {
+        "5": {
+          "precision": 0.2956984685427267,
+          "recall": 0.1677123359671006,
+          "precision_all_dates": 0.3094697275377013,
+          "recall_all_dates": 0.17403020881162679,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "10": {
+          "precision": 0.2435339645198071,
+          "recall": 0.2525957616544112,
+          "precision_all_dates": 0.25832519985042546,
+          "recall_all_dates": 0.2632847805244827,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "20": {
+          "precision": 0.18442618079085757,
+          "recall": 0.35705731536493035,
+          "precision_all_dates": 0.20037315490947208,
+          "recall_all_dates": 0.37069549352385606,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "30": {
+          "precision": 0.14941947067745417,
+          "recall": 0.4348653428164116,
+          "precision_all_dates": 0.16605093354130285,
+          "recall_all_dates": 0.44685304766576045,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        }
+      },
+      "precision_at_10": 0.2435339645198071,
+      "recall_at_10": 0.2525957616544112,
+      "threshold_source": "dipilih di validasi (choose_threshold)"
+    },
+    "cell_frequency": {
+      "average_precision": 0.1953933883217122,
+      "recall": 0.8236826867400115,
+      "precision": 0.13458536354605233,
+      "f2": 0.4069517951652124,
+      "tn": 16606,
+      "fp": 18294,
+      "fn": 609,
+      "tp": 2845,
+      "brier": 0.07917011441707314,
+      "threshold": 0.10794183445190157,
+      "n": 38354,
+      "n_positive": 3454,
+      "average_precision_complete_dates": 0.19006128118655713,
+      "by_k": {
+        "5": {
+          "precision": 0.2512820512820513,
+          "recall": 0.16386917550695523,
+          "precision_all_dates": 0.26592178770949726,
+          "recall_all_dates": 0.17026856993699963,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "10": {
+          "precision": 0.22991452991452993,
+          "recall": 0.27006809182995567,
+          "precision_all_dates": 0.24497206703910615,
+          "recall_all_dates": 0.2803864855144852,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "20": {
+          "precision": 0.18247863247863252,
+          "recall": 0.4155561821403962,
+          "precision_all_dates": 0.19846368715083798,
+          "recall_all_dates": 0.427953475246509,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "30": {
+          "precision": 0.16410256410256407,
+          "recall": 0.5352977688952976,
+          "precision_all_dates": 0.18044692737430165,
+          "recall_all_dates": 0.5451550889490336,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        }
+      },
+      "precision_at_10": 0.22991452991452993,
+      "recall_at_10": 0.27006809182995567,
+      "threshold_source": "dipilih di validasi (choose_threshold)"
+    },
+    "cell_frequency_plus_persistence": {
+      "average_precision": 0.3002234372764684,
+      "recall": 0.8063115228720324,
+      "precision": 0.15653102517985612,
+      "f2": 0.44055302455074663,
+      "tn": 19893,
+      "fp": 15007,
+      "fn": 669,
+      "tp": 2785,
+      "brier": 0.24194427450860773,
+      "threshold": 0.5016084393645317,
+      "n": 38354,
+      "n_positive": 3454,
+      "average_precision_complete_dates": 0.2898198610551076,
+      "by_k": {
+        "5": {
+          "precision": 0.3378917378917379,
+          "recall": 0.20765042750516444,
+          "precision_all_dates": 0.35083798882681566,
+          "recall_all_dates": 0.2131211287110044,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "10": {
+          "precision": 0.28547008547008546,
+          "recall": 0.34309071116590284,
+          "precision_all_dates": 0.2994413407821229,
+          "recall_all_dates": 0.35186014019785167,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "20": {
+          "precision": 0.22257834757834757,
+          "recall": 0.5005919783882096,
+          "precision_all_dates": 0.23777932960893855,
+          "recall_all_dates": 0.5111854818769446,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        },
+        "30": {
+          "precision": 0.19230769230769232,
+          "recall": 0.6126111433065775,
+          "precision_all_dates": 0.20810055865921787,
+          "recall_all_dates": 0.6208284826909835,
+          "n_dates": 351,
+          "n_dates_with_positive": 323,
+          "n_dates_all": 358,
+          "n_dates_all_with_positive": 330
+        }
+      },
+      "precision_at_10": 0.28547008547008546,
+      "recall_at_10": 0.34309071116590284,
+      "threshold_source": "dipilih di validasi (choose_threshold)"
+    }
+  },
+  "bootstrap": {
+    "ap_ci_low": 0.31809816333992036,
+    "ap_ci_high": 0.40070297828747253,
+    "level": 0.95,
+    "n_boot": 1000,
+    "n_boot_valid": 1000,
+    "seed": 42,
+    "n_dates": 358,
+    "method": "persentil; resample antar-TANGGAL (blok tanggal utuh) dengan pengembalian"
+  },
+  "bootstrap_tanggal_lengkap": {
+    "ap_ci_low": 0.3063903922150376,
+    "ap_ci_high": 0.38871677634314655,
+    "level": 0.95,
+    "n_boot": 1000,
+    "n_boot_valid": 1000,
+    "seed": 42,
+    "n_dates": 351,
+    "method": "persentil; resample antar-TANGGAL (blok tanggal utuh) dengan pengembalian"
+  },
+  "bootstrap_caveat": "Resample tanggal tidak menangkap korelasi antar tanggal berdekatan (label t+1..t+7 saling tumpang tindih); interval kemungkinan terlalu sempit.",
+  "validation_reproduction": {
+    "average_precision": 0.34824053609754224,
+    "tn": 23541,
+    "fp": 7384,
+    "fn": 1059,
+    "tp": 2309,
+    "cocok_dengan_validation_run": true
+  },
+  "hashes": {
+    "selected_model.joblib": "9c180123dd32c70324d7c42c7dccef5dc3f6da25f7964b0110fab140fa6fcf61",
+    "validation_run.json": "48f6d19cea6dfd28b42b493b52315354539a7c41fc9fc8f9fd2cdf6132c3d663"
+  },
+  "git": {
+    "commit": "2b6f83b96f2cdec385c3ad9adb6d2d39dbea9836",
+    "working_tree_clean": true,
+    "n_changed_files": 0,
+    "changed_files_first_20": []
+  },
+  "guard_file": "outputs/TEST_OPENED.json",
+  "score_note": "risk_score = predict_proba[:, 1]; skor risiko belum terkalibrasi, bukan probabilitas.",
+  "versions": {
+    "python": "3.14.7",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "versions_validation": {
+    "python": "3.14.7",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  }
+}

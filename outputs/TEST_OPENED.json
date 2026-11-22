@@ -1,0 +1,18 @@
+{
+  "opened_at": "2026-11-23T01:35:25+07:00",
+  "mode": "test_2025",
+  "git": {
+    "commit": "2b6f83b96f2cdec385c3ad9adb6d2d39dbea9836",
+    "working_tree_clean": true,
+    "n_changed_files": 0,
+    "changed_files_first_20": []
+  },
+  "model_file": "models/selected_model.joblib",
+  "model_sha256": "9c180123dd32c70324d7c42c7dccef5dc3f6da25f7964b0110fab140fa6fcf61",
+  "validation_run_file": "outputs/validation_run.json",
+  "validation_run_sha256": "48f6d19cea6dfd28b42b493b52315354539a7c41fc9fc8f9fd2cdf6132c3d663",
+  "selected_model": "xgb_d5",
+  "threshold": 0.4221174418926239,
+  "threshold_source": "outputs/validation_run.json (dipilih di validasi 2024; tidak dihitung ulang)",
+  "note": "Test 2025 dibuka sekali. Berkas ini ditulis sebelum label test dibaca. Jangan dihapus."
+}

@@ -79,8 +79,8 @@ Jendela yang belum lengkap atau memuat NaN menghasilkan NaN.
 
 ## `risk_scores.csv` (dibuat Deftrian, D7)
 
-Usulan kontrak di `CLAUDE.md`; nama kolom final menunggu kesepakatan tim (dokumen pembagian tugas memakai
-`skor_risiko`, `peringkat`, `kategori`).
+Mengikuti kontrak `CLAUDE.md` (disepakati tim 22 November 2026). Kolom `peringkat` dan `kategori` boleh
+ditambahkan; `src/peta.py` juga tetap menerima nama lama `skor_risiko`.
 
 | Kolom | Arti |
 |---|---|

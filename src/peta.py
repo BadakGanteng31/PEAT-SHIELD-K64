@@ -31,7 +31,7 @@ PANEL_PATH = ROOT / "data" / "processed" / "panel.csv"
 RISK_PATH = ROOT / "outputs" / "risk_scores.csv"
 OUT_DIR = ROOT / "outputs" / "peta"
 
-# Nama kolom versi dokumen pembagian tugas -> versi CLAUDE.md (kontrak final belum disepakati).
+# Kontrak final (22 Nov 2026) memakai risk_score seperti CLAUDE.md; nama lama dari dokumen pembagian tugas tetap diterima.
 RISK_ALIASES = {"skor_risiko": "risk_score"}
 WARNA_KATEGORI = ["#b2182b", "#ef8a62", "#fddbc7", "#f7f7f7"]  # urutan kategori paling prioritas dulu
 BATAS_PETA = (100.0, 104.0, -1.25, 3.0)  # barat, timur, selatan, utara

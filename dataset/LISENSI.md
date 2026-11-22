@@ -2,7 +2,7 @@
 
 ## Lisensi dataset ini
 
-Usulan tim: file turunan di folder ini (`panel.csv`, `grid_*`, `viirs_outage_days.csv`, `model_table.csv`,
+Disepakati tim (22 November 2026): file turunan di folder ini (`panel.csv`, `grid_*`, `viirs_outage_days.csv`, `model_table.csv`,
 `risk_scores.csv`) dirilis dengan **Creative Commons Attribution 4.0 International (CC BY 4.0)**, dengan
 tetap mencantumkan atribusi semua sumber di bawah. Pemakai bebas menyalin, mengubah, dan membagikan ulang
 selama menyebut PEAT-SHIELD K64 dan sumber-sumber ini.

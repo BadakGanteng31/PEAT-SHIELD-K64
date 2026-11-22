@@ -9,7 +9,7 @@ OUTPUT: data/processed/panel.csv
 
 Aturan:
 1. Tidak ada fillna(0). Pasangan (grid_id, date) yang tidak ada di file sumber menjadi NaN.
-2. Dua perbaikan "0 palsu" (bisa dimatikan; menunggu kesepakatan tim, lihat laporan):
+2. Dua perbaikan "0 palsu" (disepakati tim 22 Nov 2026; bisa dimatikan untuk analisis sensitivitas):
    a. soil_zero_to_nan: kelembapan tanah tepat 0 -> NaN. Nilai 0 berasal dari titik pusat sel di laut
       (Open-Meteo), bukan tanah kering; tanah gambut di darat tidak pernah tepat 0.
    b. outage_to_nan: hotspot_count -> NaN pada tanggal WIB ketika arsip FIRMS kosong total di seluruh

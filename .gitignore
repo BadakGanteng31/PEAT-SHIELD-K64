@@ -7,3 +7,4 @@ __pycache__/
 models/
 outputs/kasus_fp_fn.csv
 outputs/dryrun_*
+outputs/risk_scores.csv

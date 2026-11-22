@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 models/
 outputs/kasus_fp_fn.csv
+outputs/dryrun_*

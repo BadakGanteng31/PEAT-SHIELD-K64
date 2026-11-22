@@ -3,6 +3,7 @@
 Data buatan kecil untuk uji kode. Tes yang memeriksa berkas nyata di dataset/ dilewati bila berkasnya tidak ada
 (dataset/*.csv dan *.geojson tidak ikut git).
 """
+import functools
 import hashlib
 import importlib.util
 import json
@@ -30,9 +31,25 @@ pm = importlib.util.module_from_spec(spec)
 sys.modules["peta_sdg_mandiri"] = pm
 spec.loader.exec_module(pm)
 
-butuh_dataset = pytest.mark.skipif(
-    not all((DATASET / n).exists() for n in pm.FILE_DATASET.values()),
-    reason="berkas dataset/ (panel, grid_cells_attr, risk_scores, batas) tidak ada")
+def butuh(*nama):
+    """Lewati tes (pytest.skip) dengan alasan jelas bila berkas di dataset/ tidak ada."""
+    hilang = [n for n in nama if not (DATASET / n).exists()]
+    if hilang:
+        pytest.skip("dataset/ tidak punya " + ", ".join(hilang) +
+                    " (dataset/*.csv dan *.geojson tidak ikut git; salin dari paket dataset)")
+
+
+def butuh_dataset(*nama):
+    """Penghias: tes dilewati dengan alasan jelas bila berkas dataset/ yang dibutuhkan tidak ada."""
+    nama = nama or tuple(pm.FILE_DATASET.values())
+
+    def dekorator(fungsi):
+        @functools.wraps(fungsi)
+        def terbungkus(*args, **kwargs):
+            butuh(*nama)
+            return fungsi(*args, **kwargs)
+        return terbungkus
+    return dekorator
 
 
 # ---------------------------------------------------------------- data mini
@@ -216,7 +233,7 @@ def test_kode_sdg_sama_dengan_modul_y6():
                                   sdg.kelompok_overlay(sel_mini(), panel_mini()))
 
 
-@butuh_dataset
+@butuh_dataset()
 def test_hasil_sdg_pada_data_asli_sama_dengan_modul_y6_dan_notebook_y6():
     sdg = pytest.importorskip("src.sdg")
     d = pm.muat_dataset(DATASET)
@@ -242,7 +259,7 @@ def test_tabel_kaitan_sdg_dan_teks_tanpa_klaim():
 
 # ---------------------------------------------------------------- berkas dataset/
 
-@butuh_dataset
+@butuh_dataset()
 def test_geojson_di_bawah_2_mb_dan_memuat_12_kabupaten_riau():
     ukuran = (DATASET / "batas_kabupaten_riau.geojson").stat().st_size
     assert ukuran < 2_000_000
@@ -284,7 +301,7 @@ def test_pembuat_batas_ringan_menyederhanakan_mempertahankan_nama_dan_membatasi_
     assert 0.003 <= batas_ringan.TOLERANCE_DEG <= 0.01
 
 
-@butuh_dataset
+@butuh_dataset("MANIFEST.csv")
 def test_manifest_cocok_dengan_isi_dataset():
     manifest = pd.read_csv(DATASET / "MANIFEST.csv", dtype={"file": str})
     assert list(manifest.columns) == ["file", "rows", "columns", "size_mb", "sha256"]       # format pack_dataset
@@ -301,7 +318,7 @@ def test_manifest_cocok_dengan_isi_dataset():
     assert "model_table.csv" not in set(manifest["file"]) and not (DATASET / "model_table.csv").exists()
 
 
-@butuh_dataset
+@butuh_dataset()
 def test_risk_scores_di_dataset_sesuai_kontrak():
     skor = pd.read_csv(DATASET / "risk_scores.csv", dtype={"grid_id": str, "date": str})
     assert len(skor) == 79679 and skor["date"].nunique() == 731 and skor["grid_id"].nunique() == 109
@@ -316,7 +333,7 @@ def test_risk_scores_di_dataset_sesuai_kontrak():
         assert salinan.read_bytes() == (DATASET / "risk_scores.csv").read_bytes()
 
 
-@butuh_dataset
+@butuh_dataset()
 def test_peringkat_dan_kategori_fungsi_sama_dengan_berkas_pada_data_asli():
     d = pm.muat_dataset(DATASET)
     for tgl in ("2024-08-07", "2025-08-07", "2024-01-01", "2025-12-31"):

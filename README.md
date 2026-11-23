@@ -45,9 +45,12 @@ Yang dikumpulkan: **`hasil_akhir.ipynb` + folder `dataset/`**. Tidak ada yang la
 1. Letakkan `hasil_akhir.ipynb` **berdampingan dengan folder `dataset/`** (atau di dalam subfolder, mis. `notebooks/`,
    dengan `dataset/` di folder induknya). Sel 0.2 mencari folder `dataset/` di folder kerja lalu di folder induknya,
    dan berhenti dengan pesan jelas bila `panel.csv` tidak ada.
-2. **Google Colab:** unggah folder `dataset/` dan notebook ini ke `/content`, lalu *Runtime > Run all*. **Tidak perlu
-   instalasi tambahan**: semua pustaka yang dipakai sudah ada di Colab (`shap` bersifat opsional; bila belum ada,
-   notebook mencoba memasangnya dan, bila gagal, memakai cadangan xgboost).
+2. **Google Colab** (Colab tidak menerima unggah folder, jadi `dataset/` dikirim sebagai zip): kompres isi folder `dataset/`
+   menjadi `dataset.zip` (pilih semua file di dalamnya lalu kompres, supaya `panel.csv` ada di akar zip), unggah `dataset.zip`
+   dan notebook ini ke `/content`, jalankan sel `!unzip -qo dataset.zip -d dataset`, lalu *Runtime > Run all*. Sel 0.2 mencari
+   `/content/dataset/panel.csv` (folder kerja Colab adalah `/content`), sesuai hasil unzip itu. **Tidak perlu instalasi
+   tambahan**: semua pustaka yang dipakai sudah ada di Colab (`shap` bersifat opsional; bila belum ada, notebook mencoba
+   memasangnya dan, bila gagal, memakai cadangan xgboost).
 3. **Lokal:** pasang pustaka bagian A di `requirements.txt` (`pandas`, `numpy`, `scikit-learn`, `xgboost`, `matplotlib`),
    lalu *Run All*.
 
@@ -64,7 +67,7 @@ Penjelasan isi `dataset/` ada di [dataset/README.md](dataset/README.md).
 **Menyiapkan lingkungan (Windows PowerShell):**
 
 ```powershell
-git clone <URL-repo> "PEAT-SHIELD K64"
+git clone https://github.com/BadakGanteng31/PEAT-SHIELD-K64.git "PEAT-SHIELD K64"
 cd "PEAT-SHIELD K64"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -105,6 +108,11 @@ python -m src.stabilitas_seed    # stabilitas antar seed (hanya validasi)
 python -m src.open_test --dry-run   # latihan memakai validasi sebagai pengganti test
 python -m src.risk_scores        # skor semua sel-hari; hanya jalan sesudah test dibuka
 ```
+
+> **Peringatan:** jangan menjalankan `python -m src.pack_dataset` pada `dataset/` yang sudah final. Skrip itu menimpa
+> `dataset/MANIFEST.csv` tanpa `batas_kabupaten_riau.geojson` dan menyalin ulang berkas dari `data/processed/` (termasuk
+> `model_table.csv` bila ada, padahal berkas itu sengaja tidak disertakan di paket juri). Jalankan hanya pada folder `dataset/`
+> kosong atau salinan, lalu periksa hasilnya.
 
 **Lompat langsung dari `panel.csv`:** tanpa data mentah, salin `dataset/panel.csv` ke `data/processed/panel.csv` lalu jalankan
 tahap Deftrian di atas.
@@ -154,20 +162,24 @@ Metrik utama: **AP pada tanggal berlabel lengkap = 0,349**, selang kepercayaan 9
 recall 0,790, precision 0,187, F2 0,480
 (TP 2.728, FP 11.893, FN 726).
 
-| Model | AP tanggal lengkap | AP semua baris | P@5 | P@10 | R@10 | P@30 | R@30 |
-|---|---|---|---|---|---|---|---|
-| **xgb_d5** | 0,349 | 0,359 | 0,324 | 0,270 | 0,325 | 0,196 | 0,647 |
-| baseline gabungan | 0,290 | 0,300 | 0,338 | 0,285 | 0,343 | 0,192 | 0,613 |
-| baseline `persistence` | 0,233 | 0,242 | 0,296 | 0,244 | 0,253 | 0,149 | 0,435 |
-| baseline `cell_frequency` | 0,190 | 0,195 | 0,251 | 0,230 | 0,270 | 0,164 | 0,535 |
-| dummy (prevalensi) | 0,088 | 0,090 | 0,088 | 0,088 | 0,092 | 0,088 | 0,275 |
+| Model | AP tanggal lengkap | AP semua baris | P@5 | P@10 | R@10 | P@20 | R@20 | P@30 | R@30 |
+|---|---|---|---|---|---|---|---|---|---|
+| **xgb_d5** | 0,349 | 0,359 | 0,324 | 0,270 | 0,325 | 0,225 | 0,501 | 0,196 | 0,647 |
+| baseline gabungan | 0,290 | 0,300 | 0,338 | 0,285 | 0,343 | 0,223 | 0,501 | 0,192 | 0,613 |
+| baseline `persistence` | 0,233 | 0,242 | 0,296 | 0,244 | 0,253 | 0,184 | 0,357 | 0,149 | 0,435 |
+| baseline `cell_frequency` | 0,190 | 0,195 | 0,251 | 0,230 | 0,270 | 0,182 | 0,416 | 0,164 | 0,535 |
+| dummy (prevalensi) | 0,088 | 0,090 | 0,088 | 0,088 | 0,092 | 0,088 | 0,183 | 0,088 | 0,275 |
 
 P@k dan R@k: ketepatan dan cakupan k sel teratas per tanggal (pada tanggal berlabel lengkap).
 
-**Pembacaan jujur:** model unggul pada AP atas semua baseline (selang kepercayaannya tidak mencakup prevalensi). Tetapi di
-peringkat teratas per tanggal, baseline gabungan yang sangat sederhana **setara atau sedikit lebih tinggi** (P@10 0,285
-lawan 0,270); model baru sedikit unggul di top-20 dan top-30. Selisih kecil itu tidak diuji
-signifikansinya, jadi kami tidak mengklaim satu pun lebih baik pada top-k. Pada test, recall di threshold validasi naik
+**Pembacaan jujur:** AP model (0,349) di atas prevalensi (0,088); selang kepercayaan 95%-nya tidak
+mencakup prevalensi. Terhadap baseline tidak ada uji berpasangan, jadi selisih dengan baseline gabungan (AP tanggal lengkap
+0,349 lawan 0,290) dilaporkan apa adanya, tanpa klaim signifikansi.
+Di peringkat teratas per tanggal, baseline gabungan yang sangat sederhana **setara atau sedikit lebih tinggi** pada top-5 dan
+top-10 (P@10 0,285 lawan 0,270; R@10 0,343 lawan 0,325). Pada top-20 kedua model praktis
+sama (P@20 0,225 lawan 0,223; R@20 0,501 lawan 0,501), dan pada top-30 model sedikit lebih tinggi
+(P@30 0,196 lawan 0,192; R@30 0,647 lawan 0,613). Selisih-selisih kecil itu tidak diuji, jadi kami tidak
+mengklaim satu pun lebih baik pada top-k. Pada test, recall di threshold validasi naik
 (0,686 → 0,790) dan precision turun (0,238 → 0,187): threshold bergeser antar tahun, sehingga
 **peta memakai peringkat harian, bukan ambang skor**.
 

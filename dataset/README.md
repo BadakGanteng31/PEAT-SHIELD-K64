@@ -55,6 +55,11 @@ python -m src.batas_ringan      # D10: batas_kabupaten_riau.geojson dari ADM2 (s
 python -m src.pack_dataset --with-interim   # Y4: salin file final ke dataset/ + MANIFEST.csv
 ```
 
+> **Peringatan:** jangan menjalankan `src.pack_dataset` pada `dataset/` yang sudah final. Skrip itu menimpa `MANIFEST.csv`
+> tanpa `batas_kabupaten_riau.geojson` (berkas itu dibuat `src.batas_ringan`, bukan `pack_dataset`) dan menyalin ulang berkas
+> dari `data/processed/` (termasuk `model_table.csv` bila ada, padahal berkas itu sengaja tidak disertakan). Pakai hanya pada
+> folder `dataset/` kosong atau salinan, lalu periksa hasilnya.
+
 `build_dataset` gagal bila panel tidak lolos `validate_panel` (kolom wajib hilang, duplikat
 `(grid_id, date)`, celah tanggal, atau `hotspot_count` negatif/pecahan).
 

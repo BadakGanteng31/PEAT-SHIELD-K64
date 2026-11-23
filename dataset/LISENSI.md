@@ -19,7 +19,7 @@ lisensi sumber tidak diubah karena berkas ini hanya memuat 12 kabupaten Riau den
 | Sumber | Dipakai untuk | Lisensi | Tanggal akses |
 |---|---|---|---|
 | NASA FIRMS, VIIRS S-NPP 375 m (arsip `SV-C2`) | `hotspot_count`, daftar outage | Data misi NASA: CC0, tanpa batasan pemakaian; NASA sangat meminta sitasi ([kebijakan](https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance)) | 19 Nov 2026 |
-| Open-Meteo Historical Weather API (ERA5 / ERA5-Land, Copernicus) | 6 kolom cuaca | CC BY 4.0 (dicatat di `references.md`, N5) + atribusi Copernicus | 20–21 Nov 2026 |
+| Open-Meteo Historical Weather API (ERA5 / ERA5-Land, Copernicus) | 6 kolom cuaca | CC BY 4.0 ([halaman lisensi Open-Meteo](https://open-meteo.com/en/licence)) + atribusi Copernicus | 20–21 Nov 2026 |
 | geoBoundaries gbOpen IDN ADM2 (BPS, WFP, OCHA ROAP) | Batas Riau, `kabupaten`, dan `batas_kabupaten_riau.geojson` (hanya 12 kabupaten Riau, geometri disederhanakan; perubahan dicatat di `sumber_geospasial.md` bagian 3) | CC BY 3.0 IGO | 22 Nov 2026 |
 | Global Forest Watch, Global peatland extent `gfw_peatlands` v20230315 | `peat_fraction`, pemilihan sel | CC BY 4.0 | 22 Nov 2026 |
 

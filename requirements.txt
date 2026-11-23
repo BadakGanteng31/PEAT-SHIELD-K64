@@ -1,14 +1,32 @@
-# Versi belum dikunci. Setelah `pip install -r requirements.txt` berhasil di .venv,
-# kunci versinya dengan: pip freeze > requirements.txt  (lalu periksa isinya).
-pandas
-numpy
-scikit-learn
-xgboost
-shap
-matplotlib
-geopandas
-rasterio
-requests
-pytest
+# PEAT-SHIELD K64 - kebutuhan pustaka Python
+# Batas bawah versi (bukan pin eksak). Notebook diuji di dua lingkungan: lokal (Python 3.14, pandas 3.1.1,
+# numpy 2.5.5, scikit-learn 1.9.1, xgboost 3.4.1, matplotlib 3.11.2) dan Google Colab (Python 3.13, pandas 2.x),
+# jadi batas bawah di bawah sengaja longgar supaya keduanya diizinkan. Batas bawah itu belum diuji satu per satu
+# pada versi terendahnya; yang diuji hanya dua lingkungan tersebut.
+
+# ---------------------------------------------------------------------------------------------
+# A. Untuk notebook (notebooks/hasil_akhir.ipynb): hanya paket yang diimpor di sel-selnya.
+#    Di Google Colab semuanya sudah tersedia; tidak perlu pip install.
+# ---------------------------------------------------------------------------------------------
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+xgboost>=2.0
+matplotlib>=3.8
+
+# Opsional: shap. Notebook (Bagian 7) dan src/explain.py memakai cadangan xgboost
+# (Booster.predict(pred_contribs=True)) bila shap tidak terpasang; baris ini boleh dihapus.
+shap>=0.45
+
+# ---------------------------------------------------------------------------------------------
+# B. Tambahan untuk pipeline repo (src/, tests/): data geospasial, pengambilan data, tes, dan Jupyter.
+#    Tidak dibutuhkan untuk menjalankan notebook.
+# ---------------------------------------------------------------------------------------------
+geopandas>=1.0
+shapely>=2.0
+rasterio>=1.3
+requests>=2.31
+joblib>=1.3
+pytest>=8.0
 jupyter
-ipykernel
+ipykernel>=6.0

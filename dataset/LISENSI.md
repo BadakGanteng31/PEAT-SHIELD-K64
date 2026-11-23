@@ -2,10 +2,17 @@
 
 ## Lisensi dataset ini
 
-Disepakati tim (22 November 2026): file turunan di folder ini (`panel.csv`, `grid_*`, `viirs_outage_days.csv`, `model_table.csv`,
-`risk_scores.csv`, `batas_kabupaten_riau.geojson`) dirilis dengan **Creative Commons Attribution 4.0 International (CC BY 4.0)**, dengan
+Disepakati tim (22 November 2026): file turunan di folder ini (`panel.csv`, `grid_*`, `firms_grid_daily.csv`,
+`weather_grid_daily.csv`, `viirs_outage_days.csv`, `risk_scores.csv`) dirilis dengan
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**, dengan
 tetap mencantumkan atribusi semua sumber di bawah. Pemakai bebas menyalin, mengubah, dan membagikan ulang
-selama menyebut PEAT-SHIELD K64 dan sumber-sumber ini.
+selama menyebut PEAT-SHIELD K64 dan sumber-sumber ini. (`model_table.csv` tidak disertakan di folder ini; notebook
+membangunnya dari `panel.csv`.)
+
+**Pengecualian:** `batas_kabupaten_riau.geojson` adalah berkas turunan geoBoundaries ADM2 dan mengikuti lisensi
+sumbernya, **CC BY 3.0 IGO** (bukan CC BY 4.0), dengan atribusi geoBoundaries di bawah tetap dicantumkan; keputusannya:
+lisensi sumber tidak diubah karena berkas ini hanya memuat 12 kabupaten Riau dengan geometri yang disederhanakan
+(perubahan dicatat di `sumber_geospasial.md` bagian 3).
 
 ## Lisensi sumber
 

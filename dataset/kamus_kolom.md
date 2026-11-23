@@ -62,7 +62,10 @@ mentah (semua confidence dan type, termasuk suar gas) di seluruh area unduhan (9
 | `n_night` | bilangan bulat | Jumlah deteksi lintasan malam yang jatuh ke tanggal WIB itu (lintasan malam ±17–19 UTC masuk ke tanggal WIB berikutnya) |
 | `status` | teks | `kosong total` (keduanya 0; `hotspot_count` dijadikan NaN di panel), `siang hilang`, atau `malam hilang` (tetap dipakai) |
 
-## `model_table.csv` (dibuat `src/features.py`)
+## `model_table.csv` (dibuat `src/features.py`; tidak disertakan di folder ini)
+
+File ini tidak ikut di paket dataset: `notebooks/hasil_akhir.ipynb` membangunnya dari `panel.csv`. Kolomnya dicatat
+di sini sebagai acuan.
 
 Semua kolom `panel.csv`, ditambah fitur di bawah. Fitur di hari t hanya memakai data hari t dan sebelumnya.
 Jendela yang belum lengkap atau memuat NaN menghasilkan NaN.

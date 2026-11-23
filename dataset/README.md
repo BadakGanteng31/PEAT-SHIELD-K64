@@ -18,7 +18,8 @@ kebakaran yang pasti; nilai 0 berarti "tidak terdeteksi", bukan "tidak ada api".
 | `model_table.csv` | Panel + fitur masa lalu + label `target_7d` | **tidak disertakan** | `src/features.py` (D1) |
 | `risk_scores.csv` | Skor risiko (bukan probabilitas) tiap sel tiap hari, 2024-01-01 s.d. 2025-12-31 (109 sel × 731 tanggal; val 2024 + test 2025), dengan peringkat harian dan kategori | 79.679 | `src/risk_scores.py` (D7) |
 | `batas_kabupaten_riau.geojson` | Batas 12 kabupaten/kota Riau versi ringan (disederhanakan, 0,05 MB) untuk garis batas di peta notebook | 12 fitur | `src/batas_ringan.py` (D10) |
-| `MANIFEST.csv` | Ukuran, jumlah baris, dan SHA-256 tiap file di atas | – | `src/pack_dataset.py` |
+| `MANIFEST.csv` | Ukuran, jumlah baris, dan SHA-256 tiap file data di atas (8 file; tanpa `model_table.csv`) | – | `src/pack_dataset.py` (`_describe`) |
+| `README.md` | Dokumen ini: isi folder, cakupan, aturan pemakaian, keterbatasan | – | – |
 | `kamus_kolom.md` | Arti, satuan, dan sumber setiap kolom | – | – |
 | `LISENSI.md` | Lisensi dataset ini, lisensi sumber, dan sitasi | – | – |
 | `sumber_geospasial.md` | Rincian sumber batas wilayah dan peta gambut | – | – |
@@ -50,6 +51,7 @@ python -m src.fetch_weather     # N2: weather_grid_daily.csv dari Open-Meteo
 python -m src.fetch_geo         # Y1: batas kabupaten; cek tile gambut (diunduh manual, lihat sumber_geospasial.md)
 python -m src.build_grid        # Y2: porsi gambut dan kabupaten per sel, pilih 109 sel
 python -m src.build_dataset     # Y3: panel.csv + outputs/laporan_nan_panel.md
+python -m src.batas_ringan      # D10: batas_kabupaten_riau.geojson dari ADM2 (setelah src.fetch_geo)
 python -m src.pack_dataset --with-interim   # Y4: salin file final ke dataset/ + MANIFEST.csv
 ```
 

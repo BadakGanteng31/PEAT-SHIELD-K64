@@ -62,7 +62,7 @@ yang sama dengan bagian 1 (SHA-256 tercatat di atas dan dicocokkan sebelum dipak
 | Perubahan | Hanya 12 kabupaten Riau; geometri disederhanakan dengan `simplify(0,003°, preserve_topology=True)` (±330 m, jauh di bawah ukuran sel 0,25°); koordinat dibulatkan ke 5 desimal |
 | Ukuran | 54.667 byte (± 53 KB), jauh di bawah batas 2 MB; 2.174 titik dari 4.798 titik semula |
 | Tujuan | Garis batas pada peta prioritas dan overlay SDG di `notebooks/hasil_akhir.ipynb`, supaya notebook hanya membaca folder `dataset/` |
-| Lisensi | Sumber CC BY 3.0 IGO; berkas turunan ini tetap mencantumkan atribusi geoBoundaries (lihat `LISENSI.md`) dan perubahannya |
+| Lisensi | Mengikuti lisensi sumbernya, CC BY 3.0 IGO (bagian 1); atribusi geoBoundaries tetap dicantumkan (lihat `LISENSI.md`) |
 
 ## 4. Keterbatasan
 

@@ -400,7 +400,7 @@ def test_markdown_notebook_tanpa_klaim_rupiah_emisi_luas_atau_korban():
     assert pm.cek_tanpa_klaim(teks) == []
 
 
-def test_judul_notebook_memuat_daftar_bagian_berurutan_0_sampai_10():
+def test_judul_notebook_memuat_daftar_bagian_berurutan_0_sampai_11():
     pertama = _sel_markdown_notebook()[0]
     urutan = re.findall(r"^- \*\*Bagian (\d+[ab]?)\*\*", pertama, re.M)
-    assert urutan == ["0", "1", "2", "3", "4", "5", "6", "7", "8a", "8b", "9", "10"]
+    assert urutan == ["0", "1", "2", "3", "4", "5", "6", "7", "8a", "8b", "9", "10", "11"]

@@ -107,6 +107,9 @@ python -m src.explain            # SHAP pada validasi
 python -m src.stabilitas_seed    # stabilitas antar seed (hanya validasi)
 python -m src.open_test --dry-run   # latihan memakai validasi sebagai pengganti test
 python -m src.risk_scores        # skor semua sel-hari; hanya jalan sesudah test dibuka
+# Revisi P@10 (28 Nov 2026): fitur riwayat + 6 model, dipilih lewat P@10 validasi
+python -m src.train_p10          # validasi 2024; model beku di models/p10/, hasil di outputs/validation_run_p10.json
+python -m src.open_test_p10      # test 2025 revisi (sudah dibuka; menolak berjalan lagi) + outputs/risk_scores.csv
 ```
 
 > **Peringatan:** jangan menjalankan `python -m src.pack_dataset` pada `dataset/` yang sudah final. Skrip itu menimpa
@@ -119,12 +122,15 @@ tahap Deftrian di atas.
 
 **Test 2025 sudah dibuka satu kali** (`outputs/TEST_OPENED.json` ada; hasilnya di `outputs/test_run.json`). `python -m src.open_test`
 tanpa `--dry-run` menolak berjalan lagi dan tidak punya opsi paksa. Jangan menghapus berkas itu untuk "mencoba lagi".
+Untuk revisi P@10, test dibuka **sekali lagi** (keputusan tim 28 November 2026, atas masukan juri) dengan penjaga
+`outputs/TEST_OPENED_P10.json`; `python -m src.open_test_p10` juga menolak berjalan lagi.
 
 ## 5. Aturan proyek (ringkas)
 
 - **Split waktu dengan embargo 7 hari:** train 2019-2023, validasi 2024, test 2025. Label memakai *t+1 … t+7*, jadi baris
   di 7 hari terakhir sebelum tiap batas dibuang.
-- **Test 2025 dibuka sekali saja.** Model dan threshold dipilih hanya dari validasi 2024; tidak ada penyetelan memakai test.
+- **Test 2025 dibuka sekali saja** (pengecualian tercatat: dibuka sekali lagi untuk revisi P@10 pada 28 November 2026,
+  lihat `outputs/TEST_OPENED_P10.json`). Model dipilih hanya dari validasi 2024; tidak ada penyetelan memakai test.
 - **NaN bukan 0.** Tidak ada `fillna(0)`; hujan kosong bukan hari kering, dan hotspot kosong (satelit tidak merekam) bukan
   "tidak ada hotspot".
 - **Skor risiko, bukan probabilitas.** Skor belum dikalibrasi; yang dipakai untuk peta adalah peringkat harian.
@@ -133,11 +139,40 @@ tanpa `--dry-run` menolak berjalan lagi dan tidak punya opsi paksa. Jangan mengh
 
 ## 6. Hasil ringkas
 
+### Revisi P@10 (28 November 2026) — hasil resmi
+
+Atas masukan juri, metrik utama diganti menjadi **P@10 pada tanggal berlabel lengkap** (dari 10 sel dengan skor tertinggi
+per tanggal, berapa yang benar-benar ber-hotspot pada *t+1 … t+7*), model diperluas menjadi enam kandidat, dan ditambahkan
+11 fitur riwayat hotspot (`src/features_riwayat.py`, hanya data sampai *t*). Model dipilih hanya dari P@10 validasi 2024.
+Angka dibaca dari `outputs/validation_run_p10.json`, `outputs/validation_benchmark_p10.csv`, `outputs/test_run_p10.json`,
+dan `outputs/test_benchmark_p10.csv`.
+
+| Model | P@10 validasi 2024 | P@10 test 2025 | P@10 test, semua tanggal | AP test |
+|---|---:|---:|---:|---:|
+| **LightGBM (terpilih)** | **0,299** | **0,324** (IK 95% 0,299-0,351) | 0,337 | 0,403 |
+| XGBRanker | 0,285 | 0,319 | 0,332 | 0,366 |
+| Logistic Regression | 0,274 | 0,315 | 0,328 | 0,411 |
+| Random Forest | 0,284 | 0,311 | 0,325 | 0,402 |
+| XGBoost | 0,288 | 0,305 | 0,319 | 0,395 |
+| LGBMRanker | 0,288 | 0,297 | 0,311 | 0,359 |
+| baseline gabungan (laju sel + persistensi) | 0,243 | 0,285 | 0,299 | 0,300 |
+| model awal `xgb_d5` (23 Nov) | 0,250* | 0,270 | 0,285 | 0,349** |
+| batas atas (skor = label) | 0,630 | 0,616 | 0,623 | - |
+
+\*P@10 validasi XGBoost kedalaman 5 dengan 15 fitur awal, dihitung ulang dalam eksperimen revisi (konfigurasi setara, bukan berkas model 23 Nov). \*\*AP tanggal lengkap.
+
+Keenam model di atas baseline; kenaikan terbesar datang dari fitur riwayat hotspot. Target 0,35 belum tercapai sebagai angka
+utama, tetapi batas atas selang kepercayaannya menyentuh 0,351. Batas atas P@10 hanya 0,616 karena pada tanggal musim hujan
+sel ber-hotspot sering kurang dari 10. Rincian, alasan metode, referensi, dan temuan per bagian ada di
+`notebooks/hasil_akhir.ipynb`.
+
+### Versi awal (23 November 2026, metrik AP)
+
 Semua angka di bawah dibaca dari `outputs/validation_run.json`, `outputs/baseline_benchmark.csv`, `outputs/test_run.json`,
 dan `outputs/stabilitas_seed.csv`. Metrik utama adalah **Average Precision (AP)**; dasar pembandingnya adalah
 prevalensi (AP sebuah penebak acak): 0,098 di validasi dan 0,088 di test (tanggal berlabel lengkap).
 
-### Validasi 2024 (pemilihan model dan threshold)
+#### Validasi 2024 (pemilihan model dan threshold)
 
 | Model | AP validasi |
 |---|---|
@@ -154,7 +189,7 @@ Threshold dipilih dari validasi (memaksimalkan F2): **0,4221**; di validasi reca
 precision 0,238, F2 0,498. Selisih xgb_d5 dan xgb_d3 (0,0012) jauh lebih kecil
 daripada variasi antar seed (lihat di bawah), jadi keduanya praktis seri.
 
-### Test 2025 (dibuka sekali; model dan threshold beku dari validasi)
+#### Test 2025 (dibuka sekali; model dan threshold beku dari validasi)
 
 Metrik utama: **AP pada tanggal berlabel lengkap = 0,349**, selang kepercayaan 95% (bootstrap antar-tanggal)
 **[0,306; 0,389]**, dibanding prevalensi 0,088. AP semua baris
@@ -183,7 +218,7 @@ mengklaim satu pun lebih baik pada top-k. Pada test, recall di threshold validas
 (0,686 → 0,790) dan precision turun (0,238 → 0,187): threshold bergeser antar tahun, sehingga
 **peta memakai peringkat harian, bukan ambang skor**.
 
-### Stabilitas antar seed (validasi 2024 saja)
+#### Stabilitas antar seed (validasi 2024 saja)
 
 Model xgb_d5 dilatih ulang dengan 5 seed (42, 7, 123, 2024, 31337):
 
@@ -196,7 +231,7 @@ Model xgb_d5 dilatih ulang dengan 5 seed (42, 7, 123, 2024, 31337):
 Artinya model yang setara pada metrik agregat tidak memberi skor yang identik per sel-hari; jangan membaca peringkat satu
 sel pada satu hari sebagai nilai pasti, terutama di sekitar batas peringkat 10 dan 30.
 
-### Keterbatasan
+#### Keterbatasan
 
 - **Label dibuang tidak simetris:** di sekitar hari satelit tidak merekam, label negatif dibuang (NaN) tetapi label positif tetap
   ada. Di test, 7 dari 358 tanggal tidak berlabel lengkap dan seluruh barisnya positif

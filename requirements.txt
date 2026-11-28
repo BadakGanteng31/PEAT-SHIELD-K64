@@ -5,13 +5,15 @@
 # pada versi terendahnya; yang diuji hanya dua lingkungan tersebut.
 
 # ---------------------------------------------------------------------------------------------
-# A. Untuk notebook (notebooks/hasil_akhir.ipynb): hanya paket yang diimpor di sel-selnya.
+# A. Untuk notebook (notebooks/hasil_akhir.ipynb): hanya paket yang diimpor di sel-selnya (diuji juga dengan
+#    Python 3.15.2 + lightgbm 4.7.0 pada revisi P@10, 28 Nov 2026).
 #    Di Google Colab semuanya sudah tersedia; tidak perlu pip install.
 # ---------------------------------------------------------------------------------------------
 pandas>=2.2
 numpy>=1.26
 scikit-learn>=1.4
 xgboost>=2.0
+lightgbm>=4.0        # revisi P@10: LightGBM dan LGBMRanker (sudah tersedia di Google Colab)
 matplotlib>=3.8
 
 # Opsional: shap. Notebook (Bagian 7) dan src/explain.py memakai cadangan xgboost

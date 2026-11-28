@@ -67,7 +67,7 @@ rata-rata tahunan ditarik turun oleh bulan basah.
 | 2 | Alasan sel 0,25° (±28 km): resolusi ERA5, kelangkaan label (0,44% sel-hari ber-hotspot di 0,1° vs 2,12% di 0,25° vs 6,72% di 0,5°), skala patroli |
 | 3 | Sel 3.2 baru: fitur riwayat + uji kebocoran |
 | 5 | Ditulis ulang: 6 model, alasan membandingkan semuanya, pilih lewat P@10, baseline, batas atas, uji label diacak |
-| 6 | Ditulis ulang: test revisi P@10, riwayat pembukaan test yang jujur, P@10 per bulan |
+| 6 | Ditulis ulang: test revisi P@10, riwayat lengkap pembukaan test, P@10 per bulan |
 | **6b (baru)** | Tabel komparasi P@10 + AP semua model, grafik, dan **keputusan: dari 6 model, LightGBM yang dipakai** beserta alasannya |
 | 7 | SHAP untuk LightGBM; TP/FP/FN = masuk/tidak masuk 10 besar per tanggal |
 | 8a, 8b | Skor dari LightGBM; alasan peta memakai **kotak** (unit data asli, tidak mengarang detail, cocok dengan grid sumber, menutup wilayah tanpa celah) |

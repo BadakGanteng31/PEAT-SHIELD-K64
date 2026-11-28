@@ -207,7 +207,7 @@ recall 0,790, precision 0,187, F2 0,480
 
 P@k dan R@k: ketepatan dan cakupan k sel teratas per tanggal (pada tanggal berlabel lengkap).
 
-**Pembacaan jujur:** AP model (0,349) di atas prevalensi (0,088); selang kepercayaan 95%-nya tidak
+**Pembacaan hasil:** AP model (0,349) di atas prevalensi (0,088); selang kepercayaan 95%-nya tidak
 mencakup prevalensi. Terhadap baseline tidak ada uji berpasangan, jadi selisih dengan baseline gabungan (AP tanggal lengkap
 0,349 lawan 0,290) dilaporkan apa adanya, tanpa klaim signifikansi.
 Di peringkat teratas per tanggal, baseline gabungan yang sangat sederhana **setara atau sedikit lebih tinggi** pada top-5 dan

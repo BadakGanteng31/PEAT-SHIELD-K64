@@ -20,5 +20,13 @@
   },
   "note": "Test 2025 dibuka sekali untuk revisi P@10. Jangan dihapus.",
   "status": "percobaan_1_gagal_sebelum_metrik",
-  "insiden": "Percobaan 1 (17:37 WIB) berhenti dengan AttributeError saat memuat model beku (kelas Candidate tersimpan sebagai __main__.Candidate). Penjaga sudah ditulis dan tabel test sudah dibangun, tetapi TIDAK ada skor, metrik, tabel, atau gambar test yang dihitung atau dilihat. Perbaikan hanya pada cara memuat (src/open_test_p10.load_candidate); file model tidak berubah (SHA-256 dicek ulang). Dilanjutkan satu kali."
+  "insiden": "Percobaan 1 (17:37 WIB) berhenti dengan AttributeError saat memuat model beku (kelas Candidate tersimpan sebagai __main__.Candidate). Penjaga sudah ditulis dan tabel test sudah dibangun, tetapi TIDAK ada skor, metrik, tabel, atau gambar test yang dihitung atau dilihat. Perbaikan hanya pada cara memuat (src/open_test_p10.load_candidate); file model tidak berubah (SHA-256 dicek ulang). Dilanjutkan satu kali.",
+  "dilanjutkan": {
+    "at": "2026-11-28T17:38:58+07:00",
+    "git": {
+      "commit": "b15b8704376e383e352f5097049a8837b9db0b22",
+      "working_tree_clean": true,
+      "changed_files": []
+    }
+  }
 }

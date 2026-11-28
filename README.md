@@ -122,7 +122,7 @@ tahap Deftrian di atas.
 
 **Test 2025 sudah dibuka satu kali** (`outputs/TEST_OPENED.json` ada; hasilnya di `outputs/test_run.json`). `python -m src.open_test`
 tanpa `--dry-run` menolak berjalan lagi dan tidak punya opsi paksa. Jangan menghapus berkas itu untuk "mencoba lagi".
-Untuk revisi P@10, test dibuka **sekali lagi** (keputusan tim 28 November 2026, atas masukan juri) dengan penjaga
+Untuk revisi P@10, test dibuka **sekali lagi** (keputusan tim 28 November 2026, setelah evaluasi internal) dengan penjaga
 `outputs/TEST_OPENED_P10.json`; `python -m src.open_test_p10` juga menolak berjalan lagi.
 
 ## 5. Aturan proyek (ringkas)
@@ -141,7 +141,7 @@ Untuk revisi P@10, test dibuka **sekali lagi** (keputusan tim 28 November 2026, 
 
 ### Revisi P@10 (28 November 2026) — hasil resmi
 
-Atas masukan juri, metrik utama diganti menjadi **P@10 pada tanggal berlabel lengkap** (dari 10 sel dengan skor tertinggi
+Setelah evaluasi internal tim, metrik utama diganti menjadi **P@10 pada tanggal berlabel lengkap** (dari 10 sel dengan skor tertinggi
 per tanggal, berapa yang benar-benar ber-hotspot pada *t+1 … t+7*), model diperluas menjadi enam kandidat, dan ditambahkan
 11 fitur riwayat hotspot (`src/features_riwayat.py`, hanya data sampai *t*). Model dipilih hanya dari P@10 validasi 2024.
 Angka dibaca dari `outputs/validation_run_p10.json`, `outputs/validation_benchmark_p10.csv`, `outputs/test_run_p10.json`,

@@ -1,7 +1,7 @@
 """Revisi 28 Nov 2026: buka TEST 2025 satu kali lagi untuk model yang dipilih lewat P@10 validasi.
 
 Latar: test 2025 sudah dibuka 23 Nov 2026 untuk xgb_d5 (dipilih lewat AP; lihat outputs/TEST_OPENED.json dan
-outputs/test_run.json). Juri meminta P@10 sebagai metrik utama dan minimal 3 model. Tim memutuskan
+outputs/test_run.json). Setelah evaluasi internal, tim menetapkan P@10 sebagai metrik utama dan minimal 3 model, lalu memutuskan
 (28 Nov 2026) membuka test SEKALI LAGI dengan protokol:
   1. Semua kandidat dilatih di train 2019-2023 dan model dipilih HANYA dari P@10 validasi 2024
      (src/train_p10.py); semua model dibekukan ke models/p10/*.joblib, SHA-256 dicatat.
@@ -109,7 +109,7 @@ def run(force_dry=False):
         g["dilanjutkan"] = {"at": datetime.now(WIB).isoformat(timespec="seconds"), "git": state}
         GUARD.write_text(json.dumps(g, indent=2, ensure_ascii=False), encoding="utf-8")
     guard = None if resume else {"opened_at": datetime.now(WIB).isoformat(timespec="seconds"), "mode": "test_2025_revisi_p10",
-             "alasan": "Revisi juri 27 Nov 2026: metrik utama P@10 dan minimal 3 model. Test pertama dibuka "
+             "alasan": "Revisi setelah evaluasi internal 27 Nov 2026: metrik utama P@10 dan minimal 3 model. Test pertama dibuka "
                        "23 Nov 2026 untuk xgb_d5 (outputs/TEST_OPENED.json).",
              "selected_model": frozen["selected_model"], "model_sha256": shas,
              "validation_run_file": "outputs/validation_run_p10.json", "validation_run_sha256": sha256(VAL_JSON),

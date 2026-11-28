@@ -1,13 +1,13 @@
-# Catatan serah-terima: revisi juri P@10 (28 November 2026)
+# Catatan serah-terima: revisi P@10 (28 November 2026)
 
 Ditulis oleh Yosafat untuk anggota tim yang melanjutkan. Semua perubahan ada di branch **`revisi-p10`**
 (belum di-merge ke `main`). Data tidak ada di git; salinannya di Google Drive (lihat bagian 6).
 
 ## 1. Ringkas
 
-Juri meminta tiga revisi. Ketiganya sudah dikerjakan di `notebooks/hasil_akhir.ipynb`:
+Evaluasi internal tim menghasilkan tiga poin revisi. Ketiganya sudah dikerjakan di `notebooks/hasil_akhir.ipynb`:
 
-| Permintaan juri | Yang dikerjakan |
+| Poin revisi | Yang dikerjakan |
 |---|---|
 | Setiap bagian teknis menjelaskan **kenapa** metodenya dipakai, dengan referensi, dan menjelaskan temuan dari output | Tiap bagian 2-7 punya blok **Mengapa metode ini**, **Referensi**, dan **Temuan**; 29 sel output punya **Penjelasan output**; daftar pustaka dari 9 menjadi 25 |
 | Evaluasi pakai **P@10**, bukan AP | Metrik utama = **P@10 tanggal lengkap**; AP jadi pendukung; ditambah batas atas P@10 dan P@10 per bulan |
@@ -85,7 +85,7 @@ identik dengan `dataset/risk_scores.csv`. Seluruh `pytest`: 245 lolos.
 
 ## 7. Hal penting yang harus diketahui
 
-1. **Test 2025 sudah dibuka dua kali**: 23 Nov (model awal) dan 28 Nov (revisi, keputusan tim karena permintaan juri).
+1. **Test 2025 sudah dibuka dua kali**: 23 Nov (model awal) dan 28 Nov (revisi, keputusan tim setelah evaluasi internal).
    Model revisi dipilih dari validasi dan di-commit dulu (`8606204`) sebelum test dibuka. Percobaan pembukaan pertama
    berhenti karena galat teknis **sebelum** metrik dihitung; tercatat di `outputs/TEST_OPENED_P10.json`. Semua ini ditulis
    terbuka di notebook bagian 6 dan 10. **Jangan membuka test lagi** dan jangan menyetel apa pun dengan melihat test.

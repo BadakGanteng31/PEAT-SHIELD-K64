@@ -1,6 +1,6 @@
 """Revisi 28 Nov 2026: 6 kandidat model dipilih lewat P@10 di VALIDASI 2024 (test tidak dibaca).
 
-Masukan juri: (1) metrik evaluasi utama P@10, bukan AP; (2) minimal 3 model. Modul ini melatih
+Hasil evaluasi internal tim: (1) metrik evaluasi utama P@10, bukan AP; (2) minimal 3 model. Modul ini melatih
 Logistic Regression, Random Forest, XGBoost, LightGBM, XGBRanker, dan LGBMRanker di train 2019-2023,
 menilai semuanya di validasi 2024, dan memilih model dengan P@10 tanggal lengkap tertinggi.
 

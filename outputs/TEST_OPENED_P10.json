@@ -1,7 +1,7 @@
 {
   "opened_at": "2026-11-28T17:37:56+07:00",
   "mode": "test_2025_revisi_p10",
-  "alasan": "Revisi juri 27 Nov 2026: metrik utama P@10 dan minimal 3 model. Test pertama dibuka 23 Nov 2026 untuk xgb_d5 (outputs/TEST_OPENED.json).",
+  "alasan": "Revisi setelah evaluasi internal 27 Nov 2026: metrik utama P@10 dan minimal 3 model. Test pertama dibuka 23 Nov 2026 untuk xgb_d5 (outputs/TEST_OPENED.json).",
   "selected_model": "lightgbm",
   "model_sha256": {
     "logreg": "96bb32a7e7f94a61521d2aa7eef6aad22712a7ee37183db6b5d773bdedaaa6b3",

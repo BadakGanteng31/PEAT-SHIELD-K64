@@ -68,9 +68,30 @@ def bootstrap_p10(frame, score, n_cells, n_boot=N_BOOT, seed=BOOT_SEED):
     return {"p10_lengkap_ci_low": float(lo), "p10_lengkap_ci_high": float(hi), "n_boot": n_boot, "seed": seed}
 
 
+def load_candidate(path):
+    """Muat model beku. train_p10 dijalankan dengan `python -m`, jadi kelasnya tersimpan sebagai
+    __main__.Candidate; kelas yang sama didaftarkan ke __main__ agar file model tidak perlu dibuat ulang."""
+    import __main__
+    from src.train_p10 import Candidate
+    if not hasattr(__main__, "Candidate"):
+        __main__.Candidate = Candidate
+    return joblib.load(path)
+
+
+def _resume_allowed():
+    """Lanjut hanya bila penjaga mencatat kegagalan SEBELUM metrik dihitung dan belum ada keluaran test."""
+    g = json.loads(GUARD.read_text(encoding="utf-8"))
+    return (g.get("status") == "percobaan_1_gagal_sebelum_metrik" and not g.get("dilanjutkan")
+            and not TEST_JSON.exists() and not TEST_CSV.exists())
+
+
 def run(force_dry=False):
+    resume = False
     if GUARD.exists():
-        raise SystemExit(f"{GUARD.name} sudah ada: test 2025 untuk revisi P@10 sudah dibuka. Tidak dijalankan ulang.")
+        if not _resume_allowed():
+            raise SystemExit(f"{GUARD.name} sudah ada: test 2025 untuk revisi P@10 sudah dibuka. "
+                             "Tidak dijalankan ulang.")
+        resume = True
     frozen = json.loads(Path(VAL_JSON).read_text(encoding="utf-8"))
     model_files = {n: ROOT / "models" / "p10" / f"{n}.joblib" for n in frozen["candidates"]}
     shas = {n: sha256(p) for n, p in model_files.items()}
@@ -81,13 +102,20 @@ def run(force_dry=False):
         raise SystemExit(f"Working tree tidak bersih; commit dulu: {state['changed_files']}")
 
     # 1) Penjaga ditulis SEBELUM label test dibaca.
-    guard = {"opened_at": datetime.now(WIB).isoformat(timespec="seconds"), "mode": "test_2025_revisi_p10",
+    if resume:
+        g = json.loads(GUARD.read_text(encoding="utf-8"))
+        if g["model_sha256"] != shas:
+            raise SystemExit("SHA-256 model berbeda dari percobaan 1; tidak dilanjutkan.")
+        g["dilanjutkan"] = {"at": datetime.now(WIB).isoformat(timespec="seconds"), "git": state}
+        GUARD.write_text(json.dumps(g, indent=2, ensure_ascii=False), encoding="utf-8")
+    guard = None if resume else {"opened_at": datetime.now(WIB).isoformat(timespec="seconds"), "mode": "test_2025_revisi_p10",
              "alasan": "Revisi juri 27 Nov 2026: metrik utama P@10 dan minimal 3 model. Test pertama dibuka "
                        "23 Nov 2026 untuk xgb_d5 (outputs/TEST_OPENED.json).",
              "selected_model": frozen["selected_model"], "model_sha256": shas,
              "validation_run_file": "outputs/validation_run_p10.json", "validation_run_sha256": sha256(VAL_JSON),
              "git": state, "note": "Test 2025 dibuka sekali untuk revisi P@10. Jangan dihapus."}
-    GUARD.write_text(json.dumps(guard, indent=2, ensure_ascii=False), encoding="utf-8")
+    if guard is not None:
+        GUARD.write_text(json.dumps(guard, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # 2) Bangun tabel penuh (fitur hanya memakai masa lalu), ambil train dan test.
     table = load_model_table(PANEL_PATH, include_test=True)
@@ -99,7 +127,7 @@ def run(force_dry=False):
     rows = []
     scores = {}
     for name, path in model_files.items():
-        cand = joblib.load(path)
+        cand = load_candidate(path)
         s = cand.score(test)
         scores[name] = s
         m = ranking_metrics(test, s, n_cells)
@@ -131,7 +159,7 @@ def run(force_dry=False):
 
     # 3) risk_scores.csv: model terpilih untuk semua baris 2024-2025 (bukan hanya yang berlabel).
     window = table[(table["date"] >= rs.START) & (table["date"] <= rs.END)].copy()
-    sel = joblib.load(model_files[frozen["selected_model"]])
+    sel = load_candidate(model_files[frozen["selected_model"]])
     window["risk_score"] = sel.score(window)
     window["split"] = np.where(window["date"] < TEST_START, "val", "test")
     window = rs.add_rank_and_category(window)

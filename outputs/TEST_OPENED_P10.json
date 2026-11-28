@@ -1,0 +1,24 @@
+{
+  "opened_at": "2026-11-28T17:37:56+07:00",
+  "mode": "test_2025_revisi_p10",
+  "alasan": "Revisi juri 27 Nov 2026: metrik utama P@10 dan minimal 3 model. Test pertama dibuka 23 Nov 2026 untuk xgb_d5 (outputs/TEST_OPENED.json).",
+  "selected_model": "lightgbm",
+  "model_sha256": {
+    "logreg": "96bb32a7e7f94a61521d2aa7eef6aad22712a7ee37183db6b5d773bdedaaa6b3",
+    "random_forest": "d4e6b78139a6aed507497b9979267d265d3facc02964d1ece85a89c090acd41e",
+    "xgboost": "acf7d1cc3678131c719266b697ed9b68a962de1de4670fe21324a982f044e874",
+    "lightgbm": "1b3f6f31249fd12e81620b0898f57571b6717b808db9a522b826b12557095280",
+    "xgb_ranker": "b3bfd963f9f44c00a644d5ca111fb206d9633c24ff179ba914765892c74f5852",
+    "lgbm_ranker": "b1f1ece1fbdb92f343cf516690ea08ac990aa4f4d93e4ed846ab81d0ae76cd89"
+  },
+  "validation_run_file": "outputs/validation_run_p10.json",
+  "validation_run_sha256": "b9048a52508e3624b58bc9df7a83d74f0e81da5260e8fd059225140164ee0ab7",
+  "git": {
+    "commit": "86062040a563ffd35d13b2dad8d6b9341d4d6326",
+    "working_tree_clean": true,
+    "changed_files": []
+  },
+  "note": "Test 2025 dibuka sekali untuk revisi P@10. Jangan dihapus.",
+  "status": "percobaan_1_gagal_sebelum_metrik",
+  "insiden": "Percobaan 1 (17:37 WIB) berhenti dengan AttributeError saat memuat model beku (kelas Candidate tersimpan sebagai __main__.Candidate). Penjaga sudah ditulis dan tabel test sudah dibangun, tetapi TIDAK ada skor, metrik, tabel, atau gambar test yang dihitung atau dilihat. Perbaikan hanya pada cara memuat (src/open_test_p10.load_candidate); file model tidak berubah (SHA-256 dicek ulang). Dilanjutkan satu kali."
+}

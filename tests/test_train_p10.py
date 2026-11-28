@@ -73,3 +73,18 @@ def test_open_test_p10_menolak_bila_penjaga_sudah_ada_uji_kode_bukan_data(tmp_pa
     monkeypatch.setattr(open_test_p10, "GUARD", guard)
     with pytest.raises(SystemExit, match="sudah dibuka"):
         open_test_p10.run()
+
+
+def test_open_test_p10_lanjut_hanya_sekali_setelah_gagal_sebelum_metrik_uji_kode_bukan_data(tmp_path, monkeypatch):
+    guard = tmp_path / "g.json"
+    monkeypatch.setattr(open_test_p10, "GUARD", guard)
+    monkeypatch.setattr(open_test_p10, "TEST_JSON", tmp_path / "t.json")
+    monkeypatch.setattr(open_test_p10, "TEST_CSV", tmp_path / "t.csv")
+    guard.write_text(json.dumps({"status": "percobaan_1_gagal_sebelum_metrik"}), encoding="utf-8")
+    assert open_test_p10._resume_allowed()
+    guard.write_text(json.dumps({"status": "percobaan_1_gagal_sebelum_metrik", "dilanjutkan": {"at": "x"}}),
+                     encoding="utf-8")
+    assert not open_test_p10._resume_allowed()                 # sudah pernah dilanjutkan
+    guard.write_text(json.dumps({"status": "percobaan_1_gagal_sebelum_metrik"}), encoding="utf-8")
+    (tmp_path / "t.json").write_text("{}", encoding="utf-8")
+    assert not open_test_p10._resume_allowed()                 # keluaran test sudah ada

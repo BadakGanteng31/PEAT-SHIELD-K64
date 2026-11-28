@@ -70,7 +70,7 @@ python -m src.pack_dataset --with-interim   # Y4: salin file final ke dataset/ +
    dilakukan di dalam pipeline model.
 2. **Hari tanpa hotspot tetap ada** sebagai `hotspot_count = 0`.
 3. **Split waktu:** train 2019–2023, validasi 2024, test 2025, dengan embargo 7 hari di tiap batas.
-   Model dan threshold dipilih dari validasi saja; test 2025 dibuka sekali.
+   Model dipilih dari P@10 validasi saja; test 2025 dibuka dua kali (model awal 23 November, revisi P@10 28 November) dengan protokol tercatat di notebook bagian 6.
 4. **`risk_score` adalah skor risiko untuk mengurutkan sel, bukan probabilitas**, karena belum dikalibrasi. Peta memakai
    `peringkat` dan `kategori` harian, bukan ambang skor, karena ambang bergeser antar tahun.
 5. Dataset ini tidak memuat dan tidak mendukung klaim luas terbakar, emisi, kerugian rupiah, atau korban.

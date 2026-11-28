@@ -1,0 +1,222 @@
+{
+  "phase": "validation_p10",
+  "metrik_utama": "p10_lengkap (P@10 pada tanggal yang ke-109 selnya berlabel)",
+  "aturan_pilih": "P@10 tanggal lengkap tertinggi di validasi 2024; seri -> model lebih sederhana",
+  "seed": 42,
+  "features": [
+    "tmax_c",
+    "rain_mm",
+    "humidity_pct",
+    "wind_kmh",
+    "soil_moisture_0_7",
+    "soil_moisture_7_28",
+    "rain_7d",
+    "rain_14d",
+    "soil_moisture_7d",
+    "cdd",
+    "hotspot_days_prev7",
+    "season_sin",
+    "season_cos",
+    "lat_center",
+    "lon_center",
+    "hs_today",
+    "hs_count_today_log",
+    "hs_count_7d_log",
+    "hs_rate_30d",
+    "hs_rate_90d",
+    "hs_rate_365d",
+    "days_since_hs",
+    "month_rate_prev_years",
+    "nb_hotspot_days_prev7",
+    "nb_hs_rate_30d",
+    "region_hs_today"
+  ],
+  "n_features": 26,
+  "n_cells": 109,
+  "data": {
+    "train": {
+      "n_rows": 194754,
+      "n_positive": 24222,
+      "date_min": "2019-01-01",
+      "date_max": "2023-12-24"
+    },
+    "val": {
+      "n_rows": 34293,
+      "n_positive": 3368,
+      "date_min": "2024-01-01",
+      "date_max": "2024-12-24"
+    }
+  },
+  "oracle_p10_val": {
+    "lengkap": 0.6299999999999999,
+    "semua": 0.6769014084507041
+  },
+  "candidates": {
+    "logreg": {
+      "params": {
+        "max_iter": 2000,
+        "class_weight": "balanced",
+        "C": 1.0
+      },
+      "ranker": false,
+      "catatan": "linear; imputasi median + standardisasi di dalam pipeline",
+      "metrics": {
+        "p5_lengkap": 0.34322580645161294,
+        "p5_semua": 0.42647887323943673,
+        "p10_lengkap": 0.2735483870967742,
+        "p10_semua": 0.3656338028169014,
+        "recall10_lengkap": 0.3273021372270939,
+        "n_tanggal_lengkap": 310,
+        "n_tanggal_semua": 355,
+        "p20_lengkap": 0.21193548387096775,
+        "p20_semua": 0.3118309859154929,
+        "ap": 0.3772895779514755,
+        "detik_latih": 2.5
+      }
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample",
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "ranker": false,
+      "catatan": "bagging pohon; imputasi median di dalam pipeline",
+      "metrics": {
+        "p5_lengkap": 0.33548387096774196,
+        "p5_semua": 0.4197183098591549,
+        "p10_lengkap": 0.2841935483870969,
+        "p10_semua": 0.3749295774647887,
+        "recall10_lengkap": 0.37024412110467564,
+        "n_tanggal_lengkap": 310,
+        "n_tanggal_semua": 355,
+        "p20_lengkap": 0.22000000000000006,
+        "p20_semua": 0.31887323943661966,
+        "ap": 0.3644912161112805,
+        "detik_latih": 24.2
+      }
+    },
+    "xgboost": {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5,
+        "scale_pos_weight": 7.040376517215754,
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "ranker": false,
+      "catatan": "boosting; NaN ditangani native",
+      "metrics": {
+        "p5_lengkap": 0.3393548387096774,
+        "p5_semua": 0.4230985915492958,
+        "p10_lengkap": 0.2880645161290323,
+        "p10_semua": 0.3783098591549296,
+        "recall10_lengkap": 0.3755586517900674,
+        "n_tanggal_lengkap": 310,
+        "n_tanggal_semua": 355,
+        "p20_lengkap": 0.23193548387096777,
+        "p20_semua": 0.32929577464788734,
+        "ap": 0.3763038419921604,
+        "detik_latih": 7.6
+      }
+    },
+    "lightgbm": {
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 100,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "scale_pos_weight": 7.040376517215754,
+        "random_state": 42,
+        "verbose": -1
+      },
+      "ranker": false,
+      "catatan": "boosting leaf-wise; NaN ditangani native",
+      "metrics": {
+        "p5_lengkap": 0.35741935483870974,
+        "p5_semua": 0.43887323943661977,
+        "p10_lengkap": 0.29903225806451617,
+        "p10_semua": 0.38788732394366193,
+        "recall10_lengkap": 0.3788633122370213,
+        "n_tanggal_lengkap": 310,
+        "n_tanggal_semua": 355,
+        "p20_lengkap": 0.22903225806451613,
+        "p20_semua": 0.32676056338028175,
+        "ap": 0.39372017003934695,
+        "detik_latih": 6.0
+      }
+    },
+    "xgb_ranker": {
+      "params": {
+        "objective": "rank:ndcg",
+        "ndcg_exp_gain": false,
+        "lambdarank_num_pair_per_sample": 10,
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 42
+      },
+      "ranker": true,
+      "catatan": "learning-to-rank, group = tanggal",
+      "metrics": {
+        "p5_lengkap": 0.3438709677419355,
+        "p5_semua": 0.42704225352112685,
+        "p10_lengkap": 0.2854838709677419,
+        "p10_semua": 0.376056338028169,
+        "recall10_lengkap": 0.36120828380668196,
+        "n_tanggal_lengkap": 310,
+        "n_tanggal_semua": 355,
+        "p20_lengkap": 0.2288709677419355,
+        "p20_semua": 0.32661971830985914,
+        "ap": 0.31707526062456576,
+        "detik_latih": 10.1
+      }
+    },
+    "lgbm_ranker": {
+      "params": {
+        "objective": "lambdarank",
+        "n_estimators": 400,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "lambdarank_truncation_level": 20,
+        "random_state": 42,
+        "verbose": -1
+      },
+      "ranker": true,
+      "catatan": "learning-to-rank LambdaRank, group = tanggal",
+      "metrics": {
+        "p5_lengkap": 0.3438709677419355,
+        "p5_semua": 0.42704225352112685,
+        "p10_lengkap": 0.2880645161290323,
+        "p10_semua": 0.3783098591549296,
+        "recall10_lengkap": 0.37217202716631553,
+        "n_tanggal_lengkap": 310,
+        "n_tanggal_semua": 355,
+        "p20_lengkap": 0.2279032258064516,
+        "p20_semua": 0.32577464788732396,
+        "ap": 0.32334369127874735,
+        "detik_latih": 11.6
+      }
+    }
+  },
+  "selected_model": "lightgbm",
+  "selected_model_file": "models/p10/lightgbm.joblib",
+  "selected_model_sha256": "1b3f6f31249fd12e81620b0898f57571b6717b808db9a522b826b12557095280",
+  "detik_total": 68.1
+}

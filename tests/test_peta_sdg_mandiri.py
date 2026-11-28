@@ -403,4 +403,5 @@ def test_markdown_notebook_tanpa_klaim_rupiah_emisi_luas_atau_korban():
 def test_judul_notebook_memuat_daftar_bagian_berurutan_0_sampai_12():
     pertama = _sel_markdown_notebook()[0]
     urutan = re.findall(r"^- \*\*Bagian (\d+[ab]?)\*\*", pertama, re.M)
-    assert urutan == ["0", "1", "2", "3", "4", "5", "6", "7", "8a", "8b", "9", "10", "11", "12"]
+    # 6b = komparasi model dan keputusan (revisi P@10, 28 Nov 2026)
+    assert urutan == ["0", "1", "2", "3", "4", "5", "6", "6b", "7", "8a", "8b", "9", "10", "11", "12"]

@@ -55,7 +55,7 @@ rata-rata tahunan ditarik turun oleh bulan basah.
 | `outputs/validation_run_p10.json`, `validation_benchmark_p10.csv` | Hasil validasi resmi revisi |
 | `outputs/test_run_p10.json`, `test_benchmark_p10.csv` | Hasil test resmi revisi |
 | `outputs/TEST_OPENED_P10.json` | Penjaga pembukaan test revisi. **Jangan dihapus** |
-| `notebooks/hasil_akhir.ipynb` | Notebook juri (lihat bagian 5) |
+| `notebooks/hasil_akhir.ipynb` | Notebook hasil akhir yang dikumpulkan (lihat bagian 5) |
 | `README.md`, `requirements.txt` (+`lightgbm`), `dataset/README.md`, `dataset/kamus_kolom.md` | Disesuaikan dengan revisi |
 | `tests/test_peta_sdg_mandiri.py` | Daftar isi notebook kini memuat Bagian 6b |
 

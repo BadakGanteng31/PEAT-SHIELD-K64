@@ -1,4 +1,4 @@
-"""Peta prioritas patroli (8b) dan paparan SDG indikatif (9): kode MANDIRI untuk notebook juri.
+"""Peta prioritas patroli (8b) dan paparan SDG indikatif (9): kode mandiri untuk notebook hasil akhir.
 
 File ini sumber tunggal kode bagian 8b dan 9 di notebooks/hasil_akhir.ipynb. Isinya disalin apa adanya ke sel
 notebook (tes tests/test_peta_sdg_mandiri.py memeriksa kesamaannya). Hanya memakai pandas, numpy, dan

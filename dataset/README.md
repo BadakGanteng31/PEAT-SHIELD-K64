@@ -26,7 +26,7 @@ kebakaran yang pasti; nilai 0 berarti "tidak terdeteksi", bukan "tidak ada api".
 
 Isi `MANIFEST.csv` adalah acuan terakhir untuk ukuran dan checksum.
 
-**`model_table.csv` sengaja tidak disertakan** di paket juri: `notebooks/hasil_akhir.ipynb` membangunnya sendiri dari
+**`model_table.csv` sengaja tidak disertakan** di folder ini: `notebooks/hasil_akhir.ipynb` membangunnya sendiri dari
 `panel.csv` (fungsi fitur dan label ada di notebook), jadi file 51 MB itu tidak perlu dibagikan. Bagian peta prioritas (8b)
 dan paparan SDG (9) di notebook hanya membaca empat file di folder ini: `panel.csv`, `grid_cells_attr.csv`,
 `risk_scores.csv`, dan `batas_kabupaten_riau.geojson`.

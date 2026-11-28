@@ -24,7 +24,7 @@ CLAUDE.md             aturan proyek, peran tim, kontrak berkas serah-terima
 README.md             dokumen ini
 requirements.txt      kebutuhan pustaka (bagian A untuk notebook, bagian B untuk pipeline repo)
 references.md         sumber data dan kepatuhan aturan
-dataset/              paket data untuk juri (panel.csv, risk_scores.csv, dll.) + README, kamus kolom, lisensi
+dataset/              data siap pakai (panel.csv, risk_scores.csv, dll.) + README, kamus kolom, lisensi
 notebooks/
   hasil_akhir.ipynb   notebook akhir mandiri (bagian 0-10); hanya butuh folder dataset/
   peta_sdg_mandiri.py sumber tunggal kode peta (8b) dan SDG (9) yang disalin ke notebook
@@ -38,7 +38,7 @@ outputs/              laporan dan hasil: validation_run.json, test_run.json, bas
 data/  models/        tidak ikut git (data mentah dan olahan, model terlatih)
 ```
 
-## 3. Menjalankan notebook (untuk juri)
+## 3. Menjalankan notebook
 
 Yang dikumpulkan: **`hasil_akhir.ipynb` + folder `dataset/`**. Tidak ada yang lain.
 
@@ -114,7 +114,7 @@ python -m src.open_test_p10      # test 2025 revisi (sudah dibuka; menolak berja
 
 > **Peringatan:** jangan menjalankan `python -m src.pack_dataset` pada `dataset/` yang sudah final. Skrip itu menimpa
 > `dataset/MANIFEST.csv` tanpa `batas_kabupaten_riau.geojson` dan menyalin ulang berkas dari `data/processed/` (termasuk
-> `model_table.csv` bila ada, padahal berkas itu sengaja tidak disertakan di paket juri). Jalankan hanya pada folder `dataset/`
+> `model_table.csv` bila ada, padahal berkas itu sengaja tidak disertakan di folder `dataset/`). Jalankan hanya pada folder `dataset/`
 > kosong atau salinan, lalu periksa hasilnya.
 
 **Lompat langsung dari `panel.csv`:** tanpa data mentah, salin `dataset/panel.csv` ke `data/processed/panel.csv` lalu jalankan

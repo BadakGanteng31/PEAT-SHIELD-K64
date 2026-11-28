@@ -16,7 +16,7 @@ kebakaran yang pasti; nilai 0 berarti "tidak terdeteksi", bukan "tidak ada api".
 | `firms_grid_daily.csv` | Hotspot harian ke-272 sel kotak Riau, sebelum penyaringan gambut | 695.504 | `src/fetch_firms.py` (N3) |
 | `weather_grid_daily.csv` | Cuaca harian ke-272 sel kotak Riau, sebelum penyaringan gambut dan sebelum 0 → NaN | 695.504 | `src/fetch_weather.py` (N2) |
 | `model_table.csv` | Panel + fitur masa lalu + label `target_7d` | **tidak disertakan** | `src/features.py` (D1) |
-| `risk_scores.csv` | Skor risiko (bukan probabilitas) tiap sel tiap hari, 2024-01-01 s.d. 2025-12-31 (109 sel × 731 tanggal; val 2024 + test 2025), dengan peringkat harian dan kategori | 79.679 | `src/risk_scores.py` (D7) |
+| `risk_scores.csv` | Skor risiko (bukan probabilitas) tiap sel tiap hari, 2024-01-01 s.d. 2025-12-31 (109 sel × 731 tanggal; val 2024 + test 2025), dengan peringkat harian dan kategori | 79.679 | `src/open_test_p10.py` (revisi P@10: model LightGBM; versi awal `src/risk_scores.py`, D7) |
 | `batas_kabupaten_riau.geojson` | Batas 12 kabupaten/kota Riau versi ringan (disederhanakan, 0,05 MB) untuk garis batas di peta notebook | 12 fitur | `src/batas_ringan.py` (D10) |
 | `MANIFEST.csv` | Ukuran, jumlah baris, dan SHA-256 tiap file data di atas (8 file; tanpa `model_table.csv`) | – | `src/pack_dataset.py` (`_describe`) |
 | `README.md` | Dokumen ini: isi folder, cakupan, aturan pemakaian, keterbatasan | – | – |

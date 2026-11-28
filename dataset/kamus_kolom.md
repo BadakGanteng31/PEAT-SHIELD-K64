@@ -80,7 +80,7 @@ Jendela yang belum lengkap atau memuat NaN menghasilkan NaN.
 | `season_sin`, `season_cos` | – | sin dan cos dari 2π × (hari ke-n dalam tahun) / 365,25 |
 | `target_7d` | 0/1 | 1 bila ada hotspot pada t+1 s.d. t+7 di sel yang sama; 0 bila ketujuh hari diketahui dan tanpa hotspot; NaN bila jendela belum lengkap atau ada hari NaN tanpa hotspot terdeteksi |
 
-## `risk_scores.csv` (dibuat Deftrian, D7)
+## `risk_scores.csv` (revisi P@10, 28 Nov 2026: model LightGBM, `src/open_test_p10.py`)
 
 Mengikuti kontrak `CLAUDE.md` (disepakati tim 22 November 2026). Satu baris per sel per hari untuk **semua** tanggal
 2024-01-01 s.d. 2025-12-31 (109 sel × 731 tanggal = 79.679 baris), termasuk baris yang `target_7d`-nya kosong
